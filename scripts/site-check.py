@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consistency checks for dessoyracing.com.
+"""Consistency and security checks for dessoyracing.com.
 
 Run from the repo root:  python3 scripts/site-check.py
 
@@ -18,16 +18,18 @@ import sys
 
 # Pages that are deliberately minimal and exempt from full-page rules.
 EXEMPT_FULL_PAGE = {
-    "newsletter-popup.html",   # reference snippet, not a page
-    "portimao-test-report.html",  # fullscreen PDF viewer, no chrome by design
+    "nft.html",                   # redirect to fanclub.html (NFTs retired for 2027)
+    "sponsor-grayers-graphics.html",  # redirect to the partner list (no longer a partner)
+    "sponsor-arc-on.html",        # redirect to the partner list (no longer a partner)
+    "portimao-test-report.html",  # redirect to the PDF
 }
 
 # Content pages that intentionally stay out of sitemap.xml.
 EXEMPT_SITEMAP = EXEMPT_FULL_PAGE | {
     "success.html",            # checkout artifact — should be noindex
     "cancel.html",             # checkout artifact — should be noindex
-    "partnership-menu.html",   # intentionally hidden from nav (future feature)
-    "nft.html",                # soft-retired; only reachable from fanclub body
+    "sponsors-login.html",     # private area, noindex
+    "partnership-menu.html",   # shared by link only, noindex
 }
 
 IMAGE_BUDGET_BYTES = 500 * 1024
@@ -46,15 +48,22 @@ def check_pages():
     for page in top_level_pages():
         html = open(page, encoding="utf-8").read()
 
-        if "googletagmanager.com/gtag" not in html:
-            failures.append(f"{page}: missing Google Analytics snippet")
+        # Shared pieces: analytics, header and footer come from js/.
+        for needed in ('src="js/analytics.js"', 'src="js/site.js"', 'href="css/tokens.css"',
+                       'href="css/site.css"', '<header class="site-header"></header>',
+                       '<footer class="site-footer"></footer>'):
+            if needed not in html:
+                failures.append(f"{page}: missing {needed}")
 
-        # footer.js injects the credit line at runtime, so a page that wires
-        # it up (script include + renderFooter call) satisfies this even
-        # though the string isn't in the static HTML.
-        uses_footer_js = "footer.js" in html and "renderFooter(" in html
-        if "websites.dessoy.co.uk" not in html and not uses_footer_js:
-            failures.append(f"{page}: missing websites.dessoy.co.uk footer credit line")
+        # The security policy blocks inline code, so inline code is also a bug.
+        if 'http-equiv="Content-Security-Policy"' not in html:
+            failures.append(f"{page}: no Content-Security-Policy meta tag")
+        if re.search(r"<script(?![^>]*\ssrc=)", html):
+            failures.append(f"{page}: inline <script> (move it to js/)")
+        if re.search(r"<style[\s>]|\sstyle=", html):
+            failures.append(f"{page}: inline CSS (move it to css/site.css)")
+        if re.search(r"<[^>]+\son[a-z]+=", html):
+            failures.append(f"{page}: inline event handler such as onclick (use addEventListener)")
 
         h1s = len(re.findall(r"<h1[\s>]", html))
         if h1s == 0:
@@ -78,10 +87,22 @@ def check_pages():
         if missing:
             warnings.append(f'{page}: {missing} target="_blank" link(s) without rel="noopener"')
 
-        # Hardcoded nav items defeat nav.js — the original drift bug.
-        nav_block = re.search(r'<nav id="nav">(.*?)</nav>', html, re.S)
-        if nav_block and "<li>" in nav_block.group(1):
-            failures.append(f"{page}: hardcoded <li> items inside <nav id=\"nav\"> — menus must come from nav.js")
+
+def check_links():
+    """Every local href, src and srcset must point at a file with the exact same
+    name. The live server is case-sensitive; a Mac is not."""
+    files = {os.path.relpath(os.path.join(d, f)) for d, _, names in os.walk(".") for f in names if ".git/" not in d}
+    for page in sorted(glob.glob("*.html")):
+        html = open(page, encoding="utf-8").read()
+        refs = re.findall(r'\s(?:href|src)="([^"]+)"', html)
+        for srcset in re.findall(r'srcset="([^"]+)"', html):
+            refs += [part.split()[0] for part in srcset.split(",")]
+        for name in re.findall(r'data-image="([^"]+)"', html):
+            refs += [f"images/optimised/{name}-{w}.{t}" for w in (480, 800) for t in ("avif", "webp")]
+        for ref in refs:
+            path = ref.split("#")[0].split("?")[0].lstrip("/")
+            if path and not re.match(r"[a-z]+:", path) and path not in files:
+                failures.append(f"{page}: links to {ref}, which does not exist")
 
 
 def check_sitemap_targets():
@@ -107,6 +128,7 @@ def main():
         return 2
 
     check_pages()
+    check_links()
     check_sitemap_targets()
     check_images()
 

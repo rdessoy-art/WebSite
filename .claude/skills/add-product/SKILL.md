@@ -11,15 +11,17 @@ Product photos arrive as 8–9 MB design-export PNGs. The merchandise page once 
 
 ## How purchases work here
 
-Every buy button is a direct link to a Stripe-hosted payment page: `<a href="https://buy.stripe.com/...">`. There is no cart, no Stripe.js session, no server. **You cannot create these links** — they're made in the Stripe Dashboard (Products → Payment Links). If the user hasn't supplied one, ask for it (one link per product, or per size where sizes are separate links — see the existing hoodie markup for the per-size pattern). Never invent or placeholder a payment URL: a broken buy button costs real sales.
+Every buy button is a direct link to a Stripe-hosted payment page: `<a href="https://buy.stripe.com/...">`. There is no cart, no Stripe.js session, no server. **You cannot create these links** — they're made in the Stripe Dashboard (Products → Payment Links). If the user hasn't supplied one, ask for it (one link per product, or per size where sizes are separate links — sizes are normally chosen on the Stripe page). Never invent or placeholder a payment URL: a broken buy button costs real sales.
 
 ## Steps
 
-1. Optimize image(s) → `images/` (front + rear shots use the carousel pattern — see the hoodie card's `product-carousel` markup).
-2. Add a `.product-card` to the grid in `merchandise.html`, copying an existing card: image (or carousel), `<h3>` name, `.product-price` (£, `.toFixed(2)` style formatting, e.g. `£25.00`), `.shipping-note` if applicable, description, size selector if sizes exist, buy button with the real `buy.stripe.com` link (`target="_blank" rel="noopener"`). If it's a carousel, add `loading="lazy"` to every slide after the first (front-facing) one — those are never visible without a user clicking the arrow, so it's free perf with zero risk.
-3. If a product is retired, remove its card and (ask first) archive its images.
+1. Photos: originals into `images-src/`, then `python3 tools/optimise_images.py`.
+2. In `merchandise.html` copy an existing `<article class="product">`. Set the photo, name, price, delivery and one plain sentence.
+3. Options are radio buttons: `data-image` is the photo name, `data-buy` the Stripe link for that colour. Front and back views use `data-image` only. The Buy link must match the option marked `checked`.
+4. To retire a product, remove its article. Ask before deleting photos.
 
 ## Verify
 
-- `verify-site` skill: card renders at desktop and ≤768 px mobile width, carousel arrows/indicators work if used, buy link opens the correct Stripe page (check the product name and price on the Stripe page match).
-- `python3 scripts/site-check.py` — especially the oversized-image check.
+- `verify-site` skill: switch every option and check the photo and the Buy link both change.
+- The Stripe page shows the right product and price.
+- `python3 scripts/site-check.py`

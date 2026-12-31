@@ -18,28 +18,17 @@ This is simpler than a Checkout Session integration and requires zero code chang
 
 ### Simple case — one link, one button
 ```html
-<a href="https://buy.stripe.com/your_new_link" target="_blank" rel="noopener" class="cta-button">Buy Now</a>
+<a href="https://buy.stripe.com/your_new_link" target="_blank" rel="noopener" class="button">Buy</a>
 ```
-That's the entire integration. See any `sponsor-*.html` CTA button or a `fanclub.html` membership tier for the exact pattern to copy.
+That's the entire integration. See a `fanclub.html` membership tier for the exact pattern to copy.
 
-### Variant case — color/size selectors (merchandise.html)
-`merchandise.html` has products with color variants (cap, beanie). Each color maps to its own Payment Link inside a `buyX()` function, e.g.:
+### Colours (merchandise.html)
+Each colour is a radio button that carries its own photo and payment link:
 
-```javascript
-function buyBeanie() {
-    const selectedColor = document.getElementById('beanie-color').value;
-    let paymentLink;
-    if (selectedColor === 'black') {
-        paymentLink = 'https://buy.stripe.com/dRmaEX1lU3pa5sx25V9k40a';
-    } else if (selectedColor === 'yellow') {
-        paymentLink = 'https://buy.stripe.com/3cI4gz1lUf7S1ch25V9k40b';
-    } else {
-        paymentLink = 'https://buy.stripe.com/14A8wP8Ome3O4ot8uj9k403'; // red, default
-    }
-    window.open(paymentLink, '_blank', 'noopener');
-}
+```html
+<label><input type="radio" name="cap" value="white" data-image="cap-2026-white" data-buy="https://buy.stripe.com/..." data-alt="HD55 Cap, white"><span>White</span></label>
 ```
-To add a new color/size variant: create the Payment Link in Stripe, add a branch to the relevant `buyX()` function, and add the option to the matching `<select>`. There's a matching `changeXImage()` function per product that swaps the preview photo the same way — see the `add-product` Claude Code skill for the full checklist (including image optimization).
+`js/shop.js` swaps the photo and the Buy link. To add a colour, create the Payment Link, run the photo through `tools/optimise_images.py`, and add a radio button. The product's own Buy link must match whichever radio is `checked`.
 
 ## Testing
 
@@ -49,7 +38,7 @@ To add a new color/size variant: create the Payment Link in Stripe, add a branch
 
 ## Troubleshooting
 
-**Button does nothing / wrong product opens** — check the `href` (or the `paymentLink` variable for variant products) points at the correct Payment Link URL, and that you copied it from the correct (test vs. live) Stripe mode.
+**Button does nothing / wrong product opens** — check the `href` (or the `data-buy` value for a colour) points at the correct Payment Link URL, and that you copied it from the correct (test vs. live) Stripe mode.
 
 **Redirect after payment goes to the wrong place** — check the Payment Link's own "after payment" URL settings in the Stripe Dashboard; this site does not control that redirect from its own code.
 

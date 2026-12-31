@@ -17,10 +17,9 @@ unable to tell which is which.
 | What changed, and when | git history and the PR that made the change |
 
 A **closed decision stays in the reference doc**, next to the code it governs, for example the
-newsletter popup's 7-day dismissal (`NEWSLETTER_POPUP_README.md`). It is not outstanding work.
+removal of the newsletter pop-up (`NEWSLETTER_POPUP_README.md`). It is not outstanding work.
 
-`AUDIT.md` is the older, checkbox-style audit from July 2026. Its remaining open P3 items stay
-there and are not copied here. New findings go in this file.
+`AUDIT.md` (July 2026) is history. `AUDIT-2027.md` explains the `S-` items below.
 
 ## How to use this file
 
@@ -33,114 +32,86 @@ there and are not copied here. New findings go in this file.
   hard-coded colours it already knows about (`tools/check_site_baseline.json`). When you fix one,
   rerun it with `--update-baseline` so the baseline shrinks.
 
-Last reviewed against the source: **1 November 2026**.
+Last reviewed against the source: **24 December 2026**.
 
 ---
+
+# Security and privacy
+
+Full explanation in `AUDIT-2027.md`.
+
+- **S-1** Enforce HTTPS is off in GitHub Pages settings.
+- **S-2** No website privacy notice, and analytics cookies are set without consent.
+- **S-3** Publisher's GitHub token has access to every repo.
+- **S-4** Secret scanning and push protection are off.
+- **S-5** Confirm two-factor sign-in on GitHub, registrar, Stripe and Mailchimp.
+- **S-6** Web3Forms key is not restricted to this domain.
+
+- **S-7** The debrief PDFs are marked "Confidential sponsor debrief" but are public: linked from the calendar and the home page
+  results table. Decide whether they are public (change the footer text in Publisher) or for sponsors only.
 
 # Defects
 
-Something behaves incorrectly, or is fragile in a way that will eventually bite.
+### D-4 · Mistakes in the 2027 calendar (fix in Publisher, not here)
 
-### D-1 · The PHR Performance logo is stretched on its sponsor page
+`data/events.json` has Round 1 (Algarve) ending on 21 **February** 2027, before it starts on 19 March. The page
+shows the start date only until it is corrected. Also misspelt: "Offical Test", "Autodromo Interncional do
+Algarve", "TT Ciircuit Assen". The 2026 season links Cremona and Magny-Cours to the Estoril ticket page.
 
-`sponsor-phr-performance.html` (line 287) gives the logo `width="1024" height="414"` but the inline
-style only sets `max-width: 400px`, with no `height: auto`. The browser shrinks the width to 400 px
-and keeps the 414 px height, so the logo is squashed sideways.
+### D-5 · Publisher saved videos as .jpg
 
-*Why still open:* found during the image work (Nov 2026), and it was there before it. Not touched
-because it was outside that brief.
-*Fix:* add `height: auto` to the style. Check the other sponsor pages for the same pattern.
-
-### D-2 · The YouTube footer icon is distorted
-
-`footer.js` (line 34) renders `images/Youtube_logo.png` (640×443) at a forced `width="50" height="50"`,
-so it is squashed into a square.
-*Why still open:* pre-existing, reported but not fixed.
-*Fix:* give the icon its real aspect ratio, or swap in a square icon like the other social icons.
-`footer.js` is shared, so fix it once there.
-
-### D-3 · Eleven `<img>` tags have no `width`/`height` (one has no `alt` either)
-
-`events.html` (1), `index.html` line 37 (also no `alt`), `merchandise.html` (6),
-`sponsor-grayers-graphics.html` (3). Missing dimensions cause layout shift as images load.
-*Why still open:* they are baseline-listed. Merch and events images are swapped in by JavaScript, so
-the real size needs checking first.
-*Detail:* `python3 tools/check_site.py --strict` prints each line.
-
----
+Four files in `data/Instagram/` are MP4 video with a `.jpg` name. None is in the current feed.
+*Fixed in Publisher* on branch `feature/feed-images-avif` (24 December 2026), which uses the video's
+thumbnail instead. Close this once that is running and the four files are removed.
 
 # Gaps
 
-Something that is missing, or deliberately not done yet.
+### G-9 · Photo permissions for the Media page
 
-### G-1 · Instagram feed images are not optimised
+`media.html` offers nine photos as downloads for press and sponsors. Rob is getting the photographers' permission
+(agreed 24 December 2026). **Have it before merging.** Only Magny-Cours has a known credit (Joe Hines); add the others under each
+photo as `<p class="quiet">Photo: NAME</p>`. To withdraw one, remove its `<li>` and its file in `downloads/photos/`.
 
-`data/Instagram/` is about 37 MB (single files of 1 to 2.4 MB) and is the largest remaining weight on
-the home page. The external Publisher service writes these files and auto-commits them.
+### G-1 · Old feed images are never removed
 
-*Why still open:* a separate job by decision (Phase 1, Oct 2026). Optimising them in this repo would
-be undone by the next Publisher commit.
-*Fix:* resize and compress at write time in the Publisher, then regenerate the existing files.
-*Related:* `FEED_SECURITY_CHANGES.md` (the Publisher writes these files).
+`data/` holds about 44 MB of images and only 9 of the 77 files are in use.
+*Size fixed in Publisher* on branch `feature/feed-images-avif`: photos are resized to 1080 px and saved as AVIF.
+The posts on show convert the next time Publisher syncs after it is updated.
+*Still open:* nothing deletes files that have left the feed. Ask before removing them.
 
 ### G-2 · Publisher-side sanitisation is still pending
 
-The website escapes everything from `data/*.json`, which closes the hole, but the Publisher does not
-yet strip HTML from Mastodon content or validate URLs and hosts. See `FEED_SECURITY_CHANGES.md` §4 and
-`AUDIT.md`. Defence in depth, not urgent.
+The site treats the feeds as hostile, which closes the hole. See `FEED_SECURITY_CHANGES.md` section 4.
 
-### G-3 · Only `index.html` has the Phase 2 polish
+### G-4 · Unused files waiting for a decision
 
-The fixed blurred header, hero overlay and scroll fade-in are on the home page only. Other pages share
-the tokens and the font but keep their simpler static header (`DESIGN.md` §8).
-*Why still open:* a deliberate scope limit so the home page could be judged first.
+Not referenced by any page. **Nothing was deleted; ask first.**
+- Photos in `images/`: `IMG_9233`, `IMG_9259`, `IMG_9418`, `hall-bends`, `donington-mcleans`, `Drawing` (about 10.5 MB)
+- Replaced by `images/optimised/`: old logos, social icons, merchandise and `hero-bg-*` files in `images/`
+- `images-src/arcon-photo.jpg` and its copies in `images/optimised/` (Harrison and another rider; ARC-ON is no longer a partner)
+- `ARC-ON VECTOR.pdf`, `EGR.pdf`, `230308_Article for Harrison.docx` in `images/`
+- `Sponsorship Menu.pdf`, `Updated sponsor menu.pdf` in the root. Both are public, and the older one has different
+  prices from the current menu (£30,000 title sponsor, now £100,000)
+- JPEG copies in `images/optimised/`
 
-### G-4 · Seven large legacy photos sit in `images/` unreferenced
+**Keep** `images/hd55-newsletter-logo.png` and `images/hd55-welcome-photo.jpeg`: newsletter emails load them from here.
+(This register previously listed the second one as removable.)
 
-`IMG_9233`, `IMG_9259`, `IMG_9418`, `hall-bends`, `donington-mcleans`, `hd55-welcome-photo` and
-`Drawing`. No page uses them (Phase 0 audit), and they are the biggest baseline entries (up to 4.3 MB).
-*Why still open:* the brief says to ask before moving or deleting files, and that has not been asked yet.
-*Fix:* confirm none are linked from an old external page, then move them to `images-src/` or delete.
+### G-10 · SMT logo to replace, and press release approval
 
-### G-5 · Three generated Assen photos are over 200 KB
+- **SMT logo:** `images-src/smt-logo.png` came from their website and is only 269 px wide. Ask for a vector file.
+- **`news-smt-title-sponsor.html`** is Rob's draft. SMT and the team should approve it before it goes live. "Climate-controlled
+  painting bays" is not stated on the SMT pages checked, so ask them to confirm it.
 
-The 1600 px copies of the Assen race photos (207 to 313 KB). The optimiser steps quality down to its
-floor and these still exceed the budget. They are baseline-listed.
-*Fix:* drop the 1600 px rung for those photos, or accept a higher limit for them.
+### G-8 · Content to confirm for 2027
 
-### G-6 · Merchandise and events images are outside the optimiser flow
-
-They were already WebP and are swapped in by JavaScript, so Phase 1 left them alone.
-*Fix:* run them through `tools/optimise_images.py` and switch to `<picture>` where practical.
-
-### G-7 · Five hard-coded hex colours remain
-
-`index.html` (`#e8e8e8`, `#e5e7eb`, `#e0e0e0`), `partnership-menu.html` (`#4a90e2`),
-`portimao-test-report.html` (`#0a0a0a`). They are not brand colours and have no token yet.
-
----
+The team, riders and bike are confirmed (Triumph's announcement, December 2026). Still to confirm: the partner list, partnership prices, and the quotes on partner pages, which were carried over unchanged.
 
 # Enhancements
 
-Worth doing, but nothing is broken without it.
-
-### E-1 · Light and dark versions of the other sponsor logos
-
-Rock Cameras now has both (`images-src/RockCameras_Logo.avif` and `RockCameras_Logo_Dark.avif`). The
-other sponsors have one version each, so the dark tile option (`.sponsor-logo--dark`) cannot be used
-for them, and any logo that needs a dark hero background would be unreadable.
-*How:* make the versions with Apple creator tools, then follow "Light and dark logo pairs" in `DESIGN.md`.
-
-### E-2 · Self-hosted web font (Inter)
-
-Option B from Phase 3. The site uses the system font stack today (no download, no cost). Switching is
-one token plus an `@font-face`.
-*Why still open:* needs an explicit decision before anything is downloaded.
-
 ### E-3 · Install the pre-commit hook
 
-`tools/pre-commit` runs `tools/check_site.py` before each commit. It is written but not installed.
-*How:* `cp tools/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit`.
+`cp tools/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit`
 
 ### E-4 · Delete stale branches
 
@@ -154,4 +125,9 @@ one token plus an `@font-face`.
 
 # Resolved
 
-Nothing yet. Move entries here with the date and PR number when they are fixed.
+24 December 2026, 2027 redesign (add the PR number when merged):
+
+- **D-1** stretched PHR logo, **D-2** distorted YouTube icon, **D-3** images without sizes
+- **G-3** all pages share one design, **G-6** shop images use AVIF, **G-7** no hard-coded colours
+- **G-5** no longer applies: the Assen photos are not used on any page
+- **E-1** dropped: partner logos now always sit on white. **E-2** dropped: the system font is a deliberate choice

@@ -1,632 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z0P3DBDMDZ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-Z0P3DBDMDZ');
-    </script>
-
-    <!-- Stripe.js -->
-    <script src="https://js.stripe.com/v3/"></script>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://gmail.us14.list-manage.com https://*.list-manage.com; form-action 'self' https://gmail.us14.list-manage.com; object-src 'none'; base-uri 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Racing Club | Harrison Dessoy</title>
+    <meta name="description" content="Join the HD55 Racing Club from £50 a year. Club gear, race updates and time with Harrison.">
+    <link rel="canonical" href="https://dessoyracing.com/fanclub.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dessoyracing.com/fanclub.html">
+    <meta property="og:title" content="Racing Club | Harrison Dessoy">
+    <meta property="og:description" content="Join the HD55 Racing Club from £50 a year. Club gear, race updates and time with Harrison.">
+    <meta property="og:image" content="https://dessoyracing.com/images/og-image-fanclub.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#000000">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-    <title>Fan Club - Harrison Dessoy Racing</title>
-    <meta name="description" content="Join the Harrison Dessoy Racing Fan Club — exclusive access, behind-the-scenes content and VIP experiences supporting #55 in the FIM World Sportbike Championship.">
-
-    <!-- Open Graph / share preview tags -->
-    <meta property="og:title" content="Fan Club - Harrison Dessoy Racing">
-    <meta property="og:description" content="Join the Harrison Dessoy Racing Fan Club — exclusive access, behind-the-scenes content and VIP experiences supporting #55 in the FIM World Sportbike Championship.">
-    <meta property="og:image" content="https://dessoyracing.com/images/og-image-fanclub.jpg">
-    <meta property="og:url" content="https://dessoyracing.com/fanclub.html">
-    <meta property="og:type" content="website">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Fan Club - Harrison Dessoy Racing">
-    <meta name="twitter:description" content="Join the Harrison Dessoy Racing Fan Club — exclusive access, behind-the-scenes content and VIP experiences supporting #55 in the FIM World Sportbike Championship.">
-    <meta name="twitter:image" content="https://dessoyracing.com/images/og-image-fanclub.jpg">
     <link rel="stylesheet" href="css/tokens.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-body {
-            font-family: var(--font-sans);
-            line-height: 1.6;
-            color: var(--ink);
-            background: var(--light);
-        }
-
-        header {
-            background: linear-gradient(135deg, var(--dark) 0%, var(--secondary) 100%);
-            color: var(--light);
-            padding: 0;
-            box-shadow: var(--shadow-header);
-        }
-
-        .header-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 2rem;
-            position: relative;
-        }
-
-
-        .logo {
-            display: flex;
-            align-items: center;
-            height: 50px;
-        }
-
-        .logo a {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-        }
-
-        .logo img {
-            height: 50px;
-            width: auto;
-            object-fit: contain;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 2rem;
-        }
-
-        nav a {
-            color: var(--light);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-            padding: 0.5rem 1rem;
-        }
-
-        nav a:hover, nav a.active {
-            color: var(--primary);
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-            padding: 0.5rem;
-            z-index: 1001;
-            background: none;
-            border: none;
-            font: inherit;
-        }
-
-        .hamburger span {
-            width: 25px;
-            height: 3px;
-            background: var(--light);
-            margin: 3px 0;
-            transition: all 0.3s;
-            border-radius: 3px;
-        }
-
-        .hamburger.active span:nth-child(1) {
-            transform: rotate(45deg) translate(8px, 8px);
-        }
-
-        .hamburger.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .hamburger.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(7px, -7px);
-        }
-
-        .back-link {
-            color: var(--light);
-            text-decoration: none;
-            padding: 0.5rem 1.5rem;
-            border: 2px solid var(--primary);
-            border-radius: var(--radius-pill);
-            transition: all 0.3s;
-        }
-
-        .back-link:hover {
-            background: var(--primary);
-            transform: translateY(-2px);
-        }
-
-        main {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
-        }
-
-        h1, h2 {
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            color: var(--secondary);
-            border-left: 5px solid var(--primary);
-            padding-left: 1rem;
-        }
-
-        .fanclub-hero {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: var(--light);
-            padding: 3rem;
-            border-radius: var(--radius);
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .fanclub-hero h3 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .raffle-notice {
-            margin-top: 1rem;
-            padding: 0.8rem 1rem;
-            background: var(--accent);
-            color: var(--secondary);
-            border-radius: var(--radius-sm);
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-align: center;
-            border-left: 3px solid var(--primary);
-        }
-
-        .club-intro {
-            background: var(--light);
-            padding: 2rem;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-card);
-            margin-bottom: 3rem;
-            border-left: 5px solid var(--primary);
-        }
-
-        .club-intro h3 {
-            color: var(--secondary);
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-        }
-
-        .club-intro p {
-            color: var(--ink-soft);
-            line-height: 1.8;
-            margin-bottom: 1rem;
-        }
-
-        .membership-tiers {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
-        }
-
-        .tier-card {
-            background: var(--light);
-            border-radius: var(--radius);
-            padding: 2rem;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .tier-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-        }
-
-        .tier-card.bronze {
-            border: 3px solid var(--bronze);
-        }
-
-        .tier-card.silver {
-            border: 3px solid var(--silver);
-        }
-
-        .tier-card.gold {
-            border: 3px solid var(--gold);
-        }
-
-        .tier-badge {
-            position: absolute;
-            top: 15px;
-            right: -35px;
-            background: var(--primary);
-            color: var(--light);
-            padding: 5px 40px;
-            font-size: 0.75rem;
-            font-weight: bold;
-            transform: rotate(45deg);
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
-
-        .tier-header {
-            text-align: center;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid var(--line-soft);
-        }
-
-        .tier-header h3 {
-            font-size: 1.8rem;
-            margin-bottom: 0.5rem;
-            color: var(--secondary);
-        }
-
-        .tier-price {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .tier-price span {
-            font-size: 1rem;
-            color: var(--ink-muted);
-            font-weight: normal;
-        }
-
-        .tier-limit {
-            font-size: 0.85rem;
-            color: var(--ink-muted);
-            font-weight: 600;
-        }
-
-        .tier-benefits {
-            list-style: none;
-            margin-bottom: 1.5rem;
-        }
-
-        .tier-benefits li {
-            padding: 0.6rem 0;
-            color: var(--ink-soft);
-            display: flex;
-            align-items: flex-start;
-            line-height: 1.5;
-        }
-
-        .tier-benefits li::before {
-            content: "✓";
-            color: var(--primary);
-            font-weight: bold;
-            font-size: 1.2rem;
-            margin-right: 0.8rem;
-            flex-shrink: 0;
-        }
-
-        .tier-note {
-            background: var(--accent);
-            padding: 1rem;
-            border-radius: var(--radius-sm);
-            font-size: 0.85rem;
-            color: var(--ink-muted);
-            font-style: italic;
-            margin-top: 1rem;
-            border-left: 3px solid var(--secondary);
-        }
-
-        .why-join-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
-        }
-
-        .why-join-card {
-            text-align: center;
-            padding: 2rem;
-            background: var(--light);
-            border-radius: var(--radius);
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-        }
-
-        .why-join-card .icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .why-join-card h4 {
-            color: var(--secondary);
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
-        }
-
-        .why-join-card p {
-            color: var(--ink-muted);
-            font-size: 0.95rem;
-        }
-
-        .cta-box {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: var(--light);
-            padding: 3rem;
-            border-radius: var(--radius);
-            text-align: center;
-            margin: 3rem 0;
-        }
-
-        .cta-box h3 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .cta-box p {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .cta-box .small {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        footer {
-            background: var(--dark);
-            color: var(--light);
-            text-align: center;
-            padding: 2rem;
-            margin-top: 4rem;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .social-links a {
-            color: var(--light);
-            font-size: 1.5rem;
-            transition: color 0.3s;
-        }
-
-        .social-links a:hover {
-            color: var(--primary);
-        }
-
-        .social-links img {
-            background: transparent !important;
-            border-radius: 50%;
-            padding: 0;
-            border: none;
-            box-shadow: none;
-        }
-
-
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: row;
-                justify-content: space-between;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            nav {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 70%;
-                height: 100vh;
-                background: linear-gradient(135deg, var(--dark) 0%, var(--secondary) 100%);
-                padding: 5rem 2rem 2rem;
-                transition: right 0.3s ease;
-                z-index: 1000;
-                box-shadow: -5px 0 15px rgba(0,0,0,0.3);
-            }
-
-            nav.active {
-                right: 0;
-            }
-
-            nav ul {
-                flex-direction: column;
-                gap: 0.5rem;
-                text-align: left;
-            }
-
-            nav a {
-                display: block;
-                padding: 1rem;
-                border-bottom: 1px solid rgba(255,255,255,0.1);
-            }
-
-            .membership-tiers {
-                grid-template-columns: 1fr;
-            }
-
-            .why-join-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-            .skip-link {
-            position: absolute;
-            top: -100px;
-            left: 0;
-            background: var(--primary);
-            color: var(--light);
-            padding: 0.75rem 1.5rem;
-            z-index: 2000;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 0 0 5px 0;
-            transition: top 0.2s;
-        }
-
-        .skip-link:focus {
-            top: 0;
-        }
-
-</style>
-    <link rel="stylesheet" href="newsletter-popup.css">
-    <script id="mcjs">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,"script","https://chimpstatic.com/mcjs-connected/js/users/dba85c89d82fef7f216d3993b/caa6283199cbc79f4a36d9208.js");</script>
+    <link rel="stylesheet" href="css/site.css">
+    <script defer src="js/analytics.js"></script>
+    <script defer src="js/site.js"></script>
+    <script defer src="js/newsletter.js"></script>
 </head>
-<body>
-    <a href="#main-content" class="skip-link">Skip to content</a>
-    <header>
-        <div class="header-content">
-            <div class="logo">
-                <a href="index.html" style="color: var(--light); text-decoration: none; font-size: 1.5rem; font-weight: bold; letter-spacing: 1px;">
-                    <img src="images/optimised/hd55-white.webp" alt="Harrison Dessoy Logo" width="50" height="50" style="height: 50px; margin-right: 10px;">
-                    Harrison Dessoy
-                </a>
+<body data-page="fanclub">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"></header>
+
+    <main id="main">
+        <div class="wrap">
+            <div class="page-head">
+                <h1>Racing Club</h1>
+                <p class="lede">Membership pays directly for the racing. In return you get club gear, regular updates and, at the top level, your name on the pitboard.</p>
             </div>
-            <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <nav id="nav">
-                <ul></ul>
-            </nav>
-        </div>
-    </header>
-
-    <main id="main-content">
-        <h1>Racing Club</h1>
-        <div class="fanclub-hero">
-            <h3>Join Harrison's Racing Journey</h3>
-            <p>Be part of something special as Harrison prepares for his 2026 racing campaign</p>
-            <p style="font-size: 1rem; margin-top: 1rem;">Exclusive access • Behind-the-scenes content • VIP experiences</p>
-            <p style="font-size: 1rem; margin-top: 1.5rem;">
-                <a href="nft.html" style="color: var(--light); text-decoration: underline; font-weight: 600;">Learn more about exclusive club NFTs →</a>
-            </p>
-        </div>
-
-        <div class="club-intro">
-            <h3>About the Club</h3>
-            <p>I'm building something different - not just a sponsorship programme, but a proper racing club where you're part of the team. As I prepare to compete at the highest level in 2026, I want to bring my supporters closer to the action than ever before.</p>
-            <p>Whether you want to support the journey with exclusive content, get your name on my pitboard, or join me in the garage on race weekends, there's a tier that fits. Every member gets real value, and every membership directly funds my racing career.</p>
-        </div>
-
-        <h3 style="text-align: center; margin-bottom: 2rem; color: var(--secondary); font-size: 2rem;">Choose Your Level</h3>
-
-        <div class="membership-tiers">
-            <!-- Bronze Tier -->
-            <div class="tier-card bronze">
-                <div class="tier-header">
-                    <h3>The Fan</h3>
-                    <div class="tier-price">£50<span>/year</span></div>
-                    <div class="tier-limit">Unlimited spots</div>
-                </div>
-                <ul class="tier-benefits">
-                    <li>Welcome pack with stickers and signed rider card (included welcome message)</li>
-                    <li>An official club HD55 beanie hat</li>
-                    <li>A regular news letter of winter testing and training (winter test and race updates)</li>
-
-                    <li>A 'Fan' NFT (only 100 made)</li>
-                </ul>
-                <div class="tier-note">
-                    Perfect for supporters who want exclusive content and official club gear while staying connected to the journey.
-                </div>
-                <a href="https://buy.stripe.com/aFa8wPe8G3pa8EJ7qf9k402" target="_blank" rel="noopener" style="display: block; margin-top: 1rem; padding: 1rem; background: var(--primary); color: var(--light); text-decoration: none; border-radius: var(--radius-sm); font-weight: bold; text-align: center; transition: all 0.3s;" onmouseover="this.style.background='var(--secondary)'" onmouseout="this.style.background='var(--primary)'">Join Now →</a>
-                <p class="raffle-notice">Entered into raffle, prizes to be won after every 3 rounds of World Sportbike</p>
+            <div class="tiers">
+                <section class="tier">
+                    <h2>The Fan</h2>
+                    <p class="price">£50 <small>a year</small></p>
+                    <ul>
+                        <li>Welcome pack with stickers and a signed rider card</li>
+                        <li>Official HD55 club beanie</li>
+                        <li>Regular newsletter covering testing, training and races</li>
+                    </ul>
+                    <a class="button" href="https://buy.stripe.com/aFa8wPe8G3pa8EJ7qf9k402" target="_blank" rel="noopener">Join as a Fan</a>
+                </section>
+                <section class="tier">
+                    <h2>The Supporter</h2>
+                    <p class="price">£100 <small>a year</small></p>
+                    <p class="quiet">Limited to 100 places</p>
+                    <ul>
+                        <li>Everything in The Fan</li>
+                        <li>Official club T-shirt</li>
+                        <li>Personal thank-you video</li>
+                    </ul>
+                    <a class="button" href="https://buy.stripe.com/eVq14nggO5xi1ch25V9k404" target="_blank" rel="noopener">Join as a Supporter</a>
+                </section>
+                <section class="tier tier--lead">
+                    <h2>The VIP</h2>
+                    <p class="price">£500 <small>a year</small></p>
+                    <p class="quiet">Limited to 20–25 places</p>
+                    <ul>
+                        <li>Everything in The Supporter</li>
+                        <li>Official HD55 hoody</li>
+                        <li>Your name on the race pitboard</li>
+                        <li>VIP WhatsApp group for race updates</li>
+                        <li>Personal calls with Harrison</li>
+                    </ul>
+                    <a class="button" href="https://buy.stripe.com/bJe9AT8Om7FqaMRaCr9k405" target="_blank" rel="noopener">Join as a VIP</a>
+                </section>
             </div>
-
-            <!-- Silver Tier -->
-            <div class="tier-card silver">
-                <div class="tier-header">
-                    <h3>The Supporter</h3>
-                    <div class="tier-price">£100<span>/year</span></div>
-                    <div class="tier-limit">Limited to 100 spots</div>
-                </div>
-                <ul class="tier-benefits">
-                    <li><strong>All the 'Fan' benefits</strong></li>
-                    <li>An a official club T-shirt</li>
-                    <li>Personalised thank you video</li>
-                    <li><strong>Silver NFT - First 50 signups only!</strong></li>
-                </ul>
-                <div class="tier-note">
-                    For dedicated fans who want premium merch and genuine personal touches from the team. First 50 members get the exclusive Silver NFT!
-                </div>
-                <a href="https://buy.stripe.com/eVq14nggO5xi1ch25V9k404" target="_blank" rel="noopener" style="display: block; margin-top: 1rem; padding: 1rem; background: var(--primary); color: var(--light); text-decoration: none; border-radius: var(--radius-sm); font-weight: bold; text-align: center; transition: all 0.3s;" onmouseover="this.style.background='var(--secondary)'" onmouseout="this.style.background='var(--primary)'">Join Now →</a>
-                <p class="raffle-notice">Entered into raffle, prizes to be won after every 3 rounds of World Sportbike</p>
-            </div>
-
-            <!-- Gold Tier -->
-            <div class="tier-card gold">
-                <div class="tier-badge">VIP</div>
-                <div class="tier-header">
-                    <h3>The VIP</h3>
-                    <div class="tier-price">£500<span>/year</span></div>
-                    <div class="tier-limit">Limited to 20-25 spots</div>
-                </div>
-                <ul class="tier-benefits">
-                    <li><strong>All the Fan & Supporter benefits included</strong></li>
-                    <li>An a offical HD55 hoodie</li>
-                    <li>Your name on 2026 race pitboard</li>
-                    <li>The VIP WhatsApp group for race updates</li>
-                    <li>Personal calls with Harrison</li>
-                    <li>Unique 1-of-1 NFT (special to each member)</li>
-                </ul>
-                <div class="tier-note">
-                    The ultimate VIP experience - direct access to Harrison, a genuine insider's view of elite-level racing.
-                </div>
-                <a href="https://buy.stripe.com/bJe9AT8Om7FqaMRaCr9k405" target="_blank" rel="noopener" style="display: block; margin-top: 1rem; padding: 1rem; background: var(--primary); color: var(--light); text-decoration: none; border-radius: var(--radius-sm); font-weight: bold; text-align: center; transition: all 0.3s;" onmouseover="this.style.background='var(--secondary)'" onmouseout="this.style.background='var(--primary)'">Join Now →</a>
-                <p class="raffle-notice">Entered into raffle, prizes to be won after every 3 rounds of World Sportbike</p>
-            </div>
-        </div>
-
-        <div class="cta-box">
-            <h3>Ready to Join?</h3>
-            <p>Be part of Harrison's racing journey in 2026. Silver and Gold tiers have limited spots - once they're gone, they're gone.</p>
-            <p class="small" style="margin-top: 1rem;">Contact Harrison directly or click 'Join Now' on your chosen tier to secure your membership</p>
-        </div>
-
-        <h3 style="text-align: center; margin-bottom: 2rem; color: var(--secondary); font-size: 1.5rem;">Why Join the Racing Club?</h3>
-        <div class="why-join-grid">
-            <div class="why-join-card">
-                <div class="icon">🏍️</div>
-                <h4>Support the Journey</h4>
-                <p>Every membership directly funds Harrison's 2026 racing campaign</p>
-            </div>
-            <div class="why-join-card">
-                <div class="icon">🎥</div>
-                <h4>Exclusive Content</h4>
-                <p>Behind-the-scenes access you won't find anywhere else</p>
-            </div>
-            <div class="why-join-card">
-                <div class="icon">🤝</div>
-                <h4>Be Part of the Team</h4>
-                <p>More than sponsorship - you're genuinely part of the racing family</p>
-            </div>
+            <div class="section"><p class="quiet">Members are entered into a raffle, with prizes after every three rounds. Payment is handled by Stripe.</p></div>
         </div>
     </main>
 
-    <footer></footer>
-
-    <script src="footer.js"></script>
-    <script>
-        renderFooter({ withSocial: true });
-    </script>
-
-    <script src="nav.js"></script>
-    <script>
-        renderNav('fanclub', false);
-    </script>
-
-
-    <script src="newsletter-popup.js"></script>
-    <script>
-        renderNewsletterPopup();
-    </script>
+    <footer class="site-footer"></footer>
 </body>
 </html>

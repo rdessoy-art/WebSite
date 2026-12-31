@@ -2,3 +2,5 @@
 # The website itself has no build step and nothing here is deployed.
 # Pillow 12 can write AVIF and WebP natively, so pillow-avif-plugin is NOT needed.
 Pillow>=12.0
+# Only for tools/lock_sponsor_area.py (the sponsor login page).
+cryptography>=42

@@ -29,7 +29,7 @@ Edit `sitemap.xml` and add/remove/modify `<url>` entries:
 - **1.0**: Homepage (index.html)
 - **0.9**: Key pages (fanclub, merchandise)
 - **0.8**: Important content (events)
-- **0.7**: Secondary content (nft, behind-the-scenes)
+- **0.7**: Secondary content (behind-the-scenes)
 - **0.6**: News/updates
 - **0.5**: Sponsor pages
 
@@ -43,14 +43,13 @@ Edit `sitemap.xml` and add/remove/modify `<url>` entries:
 
 ## Current Pages in Sitemap
 
-Last updated: 2026-07-10 (`scripts/site-check.py` checks every real content page is listed here — run it rather than trusting this list to stay current by itself)
+Last updated: 2026-12-24 (`scripts/site-check.py` checks every real content page is listed here — run it rather than trusting this list to stay current by itself)
 
 ### Main Pages
 - index.html
 - fanclub.html
 - merchandise.html
 - events.html
-- nft.html
 - behind-the-scenes.html
 
 ### News/Updates
@@ -58,16 +57,16 @@ Last updated: 2026-07-10 (`scripts/site-check.py` checks every real content page
 - training-update.html
 
 ### Sponsor Pages (all 13)
-- sponsor-arc-on.html
 - sponsor-bonabotanica.html
 - sponsor-fletcherssolicitors.html
-- sponsor-grayers-graphics.html
 - sponsor-mark-walker-coaching.html
 - sponsor-martin-sheath.html
 - sponsor-phr-performance.html
 - sponsor-pro-bolt.html
 - sponsor-rockcameras.html
+- sponsor-standish-metal-treatment.html
 - sponsor-triumph-east-london.html
+- sponsor-triumph-factory-racing.html
 - sponsor-twotyres.html
 - sponsor-weise.html
 - sponsor-zerofit.html
@@ -84,8 +83,8 @@ After updating, verify your sitemap:
 The following are intentionally excluded from the sitemap:
 - `success.html`, `cancel.html` — Stripe post-payment redirects, `noindex`'d instead
 - `card/index.html` — Harrison's personal digital contact card, not meant to be indexed
-- `partnership-menu.html` — commented out of nav, not a public-facing page yet
-- `portimao-test-report.html`, `newsletter-popup.html` — not real pages (see `CLAUDE_CODE_GUIDE.md`)
+- `partnership-menu.html` — shared by link only, `noindex`
+- `nft.html`, `sponsor-grayers-graphics.html`, `sponsor-arc-on.html`, `portimao-test-report.html` — redirects
 - `policies/*.html` — legal docs for the separate Publisher app, linked from every footer but not sitemap-worthy content
 - The redirect stubs (`2023/`, `2024/`, UUID folders, `img_*/`, `about-me/`, `alan-roberts/`) — these forward instantly and have nothing for a crawler to index
 

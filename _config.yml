@@ -1,11 +1,16 @@
 # GitHub Pages (Jekyll) configuration.
-# Purpose: keep internal working files off the published site.
-# Folders starting with "_" (like _internal/) are excluded automatically;
-# this list covers the root-level files that must stay where they are:
-# CLAUDE.md is only auto-loaded by Claude Code from the repo root, and
-# scripts/ is referenced as `python3 scripts/site-check.py` throughout.
+# Purpose: keep working files off the public site. Folders that start with "_"
+# or "." are left out automatically; everything else that visitors do not need
+# is listed here. Setting `exclude` does not affect the files in the repo.
 exclude:
   - CLAUDE.md
+  - DESIGN.md
+  - README.md
+  - requirements.txt
+  - images-src/          # full-size originals (about 20 MB)
+  - private/             # readable sponsor area; also ignored by git
   - scripts/
-  - .claude/
-  - Next change
+  - tools/
+  - "*.rtf"
+  - "*.docx"
+  - "**/*.docx"

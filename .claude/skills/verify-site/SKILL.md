@@ -15,7 +15,7 @@ python3 scripts/site-check.py
 
 Fix anything your change introduced. Pre-existing failures are tracked in `_internal/AUDIT.md` — don't add new ones.
 
-If you changed any `<script>` content, syntax-check it: extract inline scripts and run `node --check` (and `node --check nav.js footer.js newsletter-popup.js` if touched).
+If you changed JavaScript: `for f in js/*.js; do node --check "$f"; done`
 
 ## 2. Serve locally
 
@@ -32,11 +32,11 @@ Use the Claude in Chrome tools (`mcp__claude-in-chrome__*`) against `http://127.
 
 - Load the page(s) you changed; screenshot and actually look at the result
 - **Beware stale cache when you replaced an image/file keeping the same name** — the browser will happily show you the old one; hard-reload or cache-bust before concluding
-- Click through the nav: all 7 items present on every page, current page highlighted
+- Click through the nav: all 6 items present on every page, current page highlighted
 - Scroll to the footer: credit line present, links work
-- `read_console_messages` with `onlyErrors: true` — must be clean
-- If index.html changed: newsletters + all three social feeds render (no fallback text)
-- Check a mobile width (~480 px) if layout was touched: hamburger opens/closes
+- `read_console_messages` with `onlyErrors: true` — must be clean. A "Content Security Policy" message means something was blocked
+- If index.html changed: the next event, three news posts and the newsletters appear
+- Check a mobile width (390 px) if layout was touched: hamburger opens/closes
 
 If the browser extension isn't connected, fall back to `curl` content assertions plus running extracted page JS in node with a DOM stub — but say so in your report; it's weaker evidence.
 

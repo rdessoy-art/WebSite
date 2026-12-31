@@ -50,7 +50,7 @@ To verify this is correct:
 1. Log in to Mailchimp
 2. Go to **Audience** → **Signup forms** → **Embedded forms**
 3. Look for the form action URL in the generated code
-4. It should match the URL in your newsletter popup
+4. It should match the URL in your newsletter form (`js/newsletter.js`)
 
 ### Form Field Names
 
@@ -69,15 +69,11 @@ If you see a different merge tag for the name field (like `MMERGE1` or `LNAME`),
 
 ### Step-by-Step Test Process
 
-1. **Clear localStorage** (if testing repeatedly):
-   - Open browser DevTools (F12)
-   - Go to Console tab
-   - Run: `localStorage.removeItem('newsletterPopupDismissed')`
+1. **Open any page with the sign-up band** and scroll to the bottom.
 
 2. **Fill out the form**:
-   - Enter your name
    - Enter a real email you have access to
-   - Click Subscribe
+   - Click Sign up
 
 3. **Check your email**:
    - Look for a confirmation email from Mailchimp

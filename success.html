@@ -1,304 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z0P3DBDMDZ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-Z0P3DBDMDZ');
-    </script>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; form-action 'self'; object-src 'none'; base-uri 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Order received | Harrison Dessoy</title>
+    <meta name="description" content="Your order has been received.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#000000">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-    <meta name="robots" content="noindex">
-    <title>Order Success - Harrison Dessoy Racing</title>
     <link rel="stylesheet" href="css/tokens.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-body {
-            font-family: var(--font-sans);
-            line-height: 1.6;
-            color: var(--ink);
-            background: var(--light);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        header {
-            background: linear-gradient(135deg, var(--dark) 0%, var(--secondary) 100%);
-            color: var(--light);
-            padding: 0;
-            box-shadow: var(--shadow-header);
-        }
-
-        .header-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 2rem;
-            position: relative;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            height: 50px;
-        }
-
-        .logo a {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-        }
-
-        .logo img {
-            height: 50px;
-            width: auto;
-            object-fit: contain;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 2rem;
-        }
-
-        nav a {
-            color: var(--light);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-            padding: 0.5rem 1rem;
-        }
-
-        nav a:hover {
-            color: var(--primary);
-        }
-
-        main {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
-            flex: 1;
-            text-align: center;
-        }
-
-        .success-icon {
-            font-size: 5rem;
-            color: var(--success);
-            margin-bottom: 2rem;
-            animation: scaleIn 0.5s ease;
-        }
-
-        @keyframes scaleIn {
-            from {
-                transform: scale(0);
-                opacity: 0;
-            }
-            to {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        h1 {
-            font-size: 3rem;
-            color: var(--secondary);
-            margin-bottom: 1rem;
-        }
-
-        .success-message {
-            font-size: 1.2rem;
-            color: var(--ink-soft);
-            margin-bottom: 2rem;
-            line-height: 1.8;
-        }
-
-        .info-box {
-            background: var(--accent);
-            padding: 2rem;
-            border-radius: var(--radius);
-            margin: 2rem 0;
-            border-left: 5px solid var(--success);
-            text-align: left;
-        }
-
-        .info-box h2 {
-            color: var(--secondary);
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-        }
-
-        .info-box p {
-            margin-bottom: 0.5rem;
-            color: var(--ink-soft);
-        }
-
-        .button-group {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 3rem;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 1rem 2rem;
-            text-decoration: none;
-            border-radius: var(--radius-sm);
-            font-weight: bold;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: var(--light);
-        }
-
-        .btn-primary:hover {
-            background: var(--secondary);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background: var(--secondary);
-            color: var(--light);
-        }
-
-        .btn-secondary:hover {
-            background: var(--primary);
-            transform: translateY(-2px);
-        }
-
-        footer {
-            background: var(--dark);
-            color: var(--light);
-            text-align: center;
-            padding: 2rem;
-            margin-top: auto;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            margin-bottom: 1rem;
-            align-items: center;
-        }
-
-        .social-links a {
-            color: var(--light);
-            font-size: 1.5rem;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .social-links a:hover {
-            color: var(--primary);
-            transform: scale(1.15);
-        }
-
-        .social-links img {
-            width: 50px;
-            height: 50px;
-            object-fit: contain;
-            transition: all 0.3s;
-            background: transparent !important;
-            border-radius: 50%;
-            padding: 0;
-            border: none;
-            box-shadow: none;
-        }
-
-        .social-links a:hover img {
-            transform: scale(1.15);
-            opacity: 0.8;
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-            }
-
-            .success-icon {
-                font-size: 4rem;
-            }
-
-            .button-group {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/site.css">
+    <script defer src="js/analytics.js"></script>
+    <script defer src="js/site.js"></script>
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <div class="logo">
-                <a href="index.html" style="color: var(--light); text-decoration: none; font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; display: flex; align-items: center;">
-                    <img src="images/optimised/hd55-white.webp" alt="Harrison Dessoy Logo" width="50" height="50" style="height: 50px; margin-right: 10px;">
-                    Harrison Dessoy
-                </a>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="merchandise.html">Merchandise</a></li>
-                    <li><a href="fanclub.html">Fan Club</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"></header>
 
-    <main>
-        <div class="success-icon">✓</div>
-        <h1>Order Successful!</h1>
-        <p class="success-message">
-            Thank you for your purchase! Your order has been successfully processed.
-        </p>
-
-        <div class="info-box">
-            <h2>What happens next?</h2>
-            <p>📧 You will receive a confirmation email with your order details shortly.</p>
-            <p>📦 Your items will be dispatched within 3-5 business days.</p>
-            <p>🚚 You'll receive a tracking number once your order ships.</p>
-            <p>💬 If you have any questions, contact us at <a href="mailto:Robert@DessoyRacing.com" style="color: var(--primary); font-weight: bold;">Robert@DessoyRacing.com</a></p>
+    <main id="main">
+        <div class="wrap page-head">
+            <h1>Thank you. Your order is in.</h1>
+            <p>A confirmation email is on its way. Beanies are normally sent within 3–5 working days. Everything else is made to order and takes longer.</p>
+            <p>Any questions, email <a href="mailto:Robert@DessoyRacing.com">Robert@DessoyRacing.com</a>.</p>
+            <div class="actions"><a class="button" href="index.html">Home</a><a href="merchandise.html">Back to the shop</a></div>
         </div>
-
-        <div class="button-group">
-            <a href="index.html" class="btn btn-primary">Return to Home</a>
-            <a href="merchandise.html" class="btn btn-secondary">Continue Shopping</a>
-        </div>
+        <div class="section"></div>
     </main>
 
-    <footer></footer>
-
-    <script src="footer.js"></script>
-    <script>
-        renderFooter({ withSocial: true });
-    </script>
+    <footer class="site-footer"></footer>
 </body>
 </html>
