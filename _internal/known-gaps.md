@@ -66,11 +66,10 @@ thumbnail instead. Close this once that is running and the four files are remove
 
 # Gaps
 
-### G-9 · Photo permissions for the Media page
+### G-9 · Photo credits for the Media page
 
-`media.html` offers nine photos as downloads for press and sponsors. Rob is getting the photographers' permission
-(agreed 24 December 2026). **Have it before merging.** Only Magny-Cours has a known credit (Joe Hines); add the others under each
-photo as `<p class="quiet">Photo: NAME</p>`. To withdraw one, remove its `<li>` and its file in `downloads/photos/`.
+Rob confirmed on 31 December 2026 that the photographers agreed to their photos being used, including by sponsors. Still
+needed: the photographers' names. Only Joe Hines (Magny-Cours) is credited, and three captions do not name the circuit.
 
 ### G-1 · Old feed images are never removed
 
@@ -97,11 +96,10 @@ Not referenced by any page. **Nothing was deleted; ask first.**
 **Keep** `images/hd55-newsletter-logo.png` and `images/hd55-welcome-photo.jpeg`: newsletter emails load them from here.
 (This register previously listed the second one as removable.)
 
-### G-10 · SMT logo to replace, and press release approval
+### G-10 · SMT logo to replace
 
 - **SMT logo:** `images-src/smt-logo.png` came from their website and is only 269 px wide. Ask for a vector file.
-- **`news-smt-title-sponsor.html`** is Rob's draft. SMT and the team should approve it before it goes live. "Climate-controlled
-  painting bays" is not stated on the SMT pages checked, so ask them to confirm it.
+- `news-smt-title-sponsor.html`: Rob confirmed SMT and the team approved it, 31 December 2026.
 
 ### G-8 · Content to confirm for 2027
 
