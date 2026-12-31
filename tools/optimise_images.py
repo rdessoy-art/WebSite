@@ -4,11 +4,11 @@
 How it works (read this first if you are learning):
   * Original, full-size files live in  images-src/   and are NEVER changed.
   * This script reads them and writes smaller copies into  images/optimised/.
-  * Photos get three widths (480, 960, 1600 px) in three formats (AVIF, WebP,
-    JPEG).  The HTML uses <picture> so each browser downloads the best format
-    it understands, at roughly the size it needs.
-  * Logos get ONE small WebP file, sized to about 2x the largest place the logo
-    is displayed (2x keeps it sharp on phone screens).
+  * Photos get three widths (480, 960, 1600 px) in two formats: AVIF, and WebP
+    as the fallback for older browsers.  The HTML uses <picture> so each browser
+    downloads the best format it understands, at roughly the size it needs.
+  * Logos get one size in the same two formats, about 2x the largest place the
+    logo is displayed (2x keeps it sharp on phone screens).
   * It is idempotent: running it twice does nothing the second time, because it
     skips any output that is already newer than its original.
 
@@ -45,14 +45,16 @@ LOGO_DEFAULT_EDGE = 800
 LOGO_EDGES: dict[str, int] = {"hd55-white": 100, "rockcameras-logo-dark": 640}
 LOGO_STEMS = {
     "hd55-white", "egr", "pro-bolt-logo", "rockcameras-logo", "rockcameras-logo-dark",
-    "arc-on-vector", "mwc-logo-black",
+    "mwc-logo-black", "phr-logo", "fletchers-logo", "twotyres-logo",
+    "weise-logo", "zerofit-logo", "smt-logo", "triumph-racing-logo", "triumph-racing-logo-dark",
+    "triumph-logo", "helmetcity-logo",
 }
 LOGO_BUDGET_BYTES = 60 * 1024  # "no logo over 60 KB"
 FILE_BUDGET_BYTES = 200 * 1024  # no generated file over 200 KB (tools/check_site.py enforces this)
-QUALITY_FLOOR = {"avif": 35, "webp": 40, "jpeg": 35}  # never go below these
+QUALITY_FLOOR = {"avif": 35, "webp": 40}  # never go below these
 
 PHOTO_WIDTHS = (480, 960, 1600)
-QUALITY = {"avif": 58, "webp": 79, "jpeg": 82}
+QUALITY = {"avif": 58, "webp": 79}
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".jfif", ".png", ".webp", ".avif"}
 
 
@@ -65,7 +67,7 @@ class Job:
     """One file to write: where it comes from, where it goes, and how."""
     source: Path
     target: Path
-    fmt: str            # "avif" | "webp" | "jpeg" | "png"
+    fmt: str            # "avif" | "webp"
     width: int          # photos: output width. logos: longest edge (aspect ratio is kept)
     kind: str           # "photo" | "logo"
 
@@ -123,12 +125,11 @@ class Planner:
         stem = slug(source.name)
         with Image.open(source) as im:
             natural_w = ImageOps.exif_transpose(im).width
-            # Does the picture have see-through areas? (JPEG cannot store those.)
-            has_alpha = im.mode in ("RGBA", "LA") or "transparency" in im.info
 
         if stem in LOGO_STEMS:
             edge = LOGO_EDGES.get(stem, LOGO_DEFAULT_EDGE)
-            return [Job(source, self.out_dir / f"{stem}.webp", "webp", edge, "logo")]
+            return [Job(source, self.out_dir / f"{stem}.{fmt}", fmt, edge, "logo")
+                    for fmt in ("avif", "webp")]
 
         # Photos: use each standard width that is not bigger than the original
         # (never upscale).  If the original is smaller than the top rung, also
@@ -138,12 +139,10 @@ class Planner:
             widths.append(natural_w)
         widths = sorted(set(widths))
 
-        fallback = "png" if has_alpha else "jpeg"   # JPEG cannot hold transparency
         jobs = []
         for w in widths:
-            for fmt in ("avif", "webp", fallback):
-                ext = "jpg" if fmt == "jpeg" else fmt
-                jobs.append(Job(source, self.out_dir / f"{stem}-{w}.{ext}", fmt, w, "photo"))
+            for fmt in ("avif", "webp"):
+                jobs.append(Job(source, self.out_dir / f"{stem}-{w}.{fmt}", fmt, w, "photo"))
         return jobs
 
 
@@ -165,11 +164,7 @@ class Encoder:
             job.target.parent.mkdir(parents=True, exist_ok=True)
 
             if is_logo:
-                self._save_logo(im, job.target)
-            elif job.fmt == "jpeg":
-                self._save_jpeg(im.convert("RGB"), job.target)
-            elif job.fmt == "png":
-                im.save(job.target, "PNG", optimize=True)
+                self._save_logo(im, job.target, job.fmt)
             elif job.fmt == "webp":
                 self._save_within_budget(im, job.target, "WEBP", "webp", method=6)
             elif job.fmt == "avif":
@@ -185,19 +180,23 @@ class Encoder:
             if target.stat().st_size <= FILE_BUDGET_BYTES:
                 return
 
-    def _save_jpeg(self, im: Image.Image, target: Path) -> None:
-        self._save_within_budget(im, target, "JPEG", "jpeg", optimize=True, progressive=True)
-
     @staticmethod
-    def _save_logo(im: Image.Image, target: Path) -> None:
-        """Logos are flat colours with sharp edges: lossless WebP is crisp and
-        usually tiny. If that is over budget (e.g. a noisy JPEG original) fall
-        back to high-quality lossy WebP."""
-        im.save(target, "WEBP", lossless=True, method=6)
-        for quality in (90, 85, 80, 75, 70, 65, 60):
+    def _save_logo(im: Image.Image, target: Path, fmt: str) -> None:
+        """Logos are flat colours with sharp edges. WebP: lossless is crisp and
+        usually tiny, so try that first. AVIF: high quality with full colour
+        detail (4:4:4) so coloured lettering keeps clean edges. Either way,
+        step the quality down until the file is inside the logo budget."""
+        if fmt == "webp":
+            im.save(target, "WEBP", lossless=True, method=6)
             if target.stat().st_size <= LOGO_BUDGET_BYTES:
                 return
-            im.save(target, "WEBP", quality=quality, method=6)
+        for quality in (90, 85, 80, 75, 70, 65, 60):
+            if fmt == "avif":
+                im.save(target, "AVIF", quality=quality, subsampling="4:4:4", speed=4)
+            else:
+                im.save(target, "WEBP", quality=quality, method=6)
+            if target.stat().st_size <= LOGO_BUDGET_BYTES:
+                return
 
 
 # --------------------------------------------------------------------------

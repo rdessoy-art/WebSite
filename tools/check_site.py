@@ -3,7 +3,7 @@
 
 Fails (exit code 1) if it finds NEW problems of these kinds:
   1. image files over 200 KB outside images-src/ (and outside data/, which the
-     external Publisher service writes)
+     external Publisher service writes, and downloads/, full-size on purpose)
   2. <img> tags missing alt, width or height
   3. hard-coded hex colours outside :root (use a token from css/tokens.css)
 
@@ -20,7 +20,7 @@ Usage:
 Optional pre-commit hook (runs this before every commit):
     cp tools/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
 
-Scope: root *.html, root *.css and css/*.css (except css/tokens.css, the one
+Scope: root *.html and css/*.css (except css/tokens.css, the one
 place hex colours belong). card/ and policies/ have their own deliberate
 designs and are not checked.
 """
@@ -39,7 +39,7 @@ REPO = Path(__file__).resolve().parent.parent
 BASELINE_FILE = REPO / "tools" / "check_site_baseline.json"
 MAX_IMAGE_BYTES = 200 * 1024
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".jfif", ".png", ".webp", ".avif", ".gif"}
-SKIP_IMAGE_DIRS = {"images-src", "data", ".git", "node_modules"}
+SKIP_IMAGE_DIRS = {"images-src", "data", "downloads", ".git", "node_modules"}
 
 
 @dataclass(frozen=True)

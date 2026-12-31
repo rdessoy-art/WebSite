@@ -1,5 +1,9 @@
 # Feed Rendering Security Changes
 
+> **Updated 24 December 2026.** Section 3 below describes the first fix, inside `index.html`. That code is
+> now in `js/feed.js`: elements are built with `el()`, which only sets text, and links go through `safeUrl()`,
+> `safeImagePath()` or `safeReportPath()`. Section 4 (Publisher) is still outstanding, see `G-2`.
+
 **Date:** 2026-07-10
 **Affects:** `DessoyRacing` (this repo, the static website) and `Publisher` (the service that generates the `data/*.json` feed files)
 

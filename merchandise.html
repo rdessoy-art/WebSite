@@ -1,739 +1,124 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z0P3DBDMDZ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-Z0P3DBDMDZ');
-    </script>
-
-    <!-- Stripe.js -->
-    <script src="https://js.stripe.com/v3/"></script>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://gmail.us14.list-manage.com https://*.list-manage.com; form-action 'self' https://gmail.us14.list-manage.com; object-src 'none'; base-uri 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shop | Harrison Dessoy</title>
+    <meta name="description" content="Official HD55 T-shirts, hoodies, caps and beanies. Every order helps fund the racing season.">
+    <link rel="canonical" href="https://dessoyracing.com/merchandise.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dessoyracing.com/merchandise.html">
+    <meta property="og:title" content="Shop | Harrison Dessoy">
+    <meta property="og:description" content="Official HD55 T-shirts, hoodies, caps and beanies. Every order helps fund the racing season.">
+    <meta property="og:image" content="https://dessoyracing.com/images/og-image-merchandise.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#000000">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-    <title>Merchandise - Harrison Dessoy Racing</title>
-    <meta name="description" content="Official Harrison Dessoy Racing merchandise — HD55 caps, t-shirts, hoodies and beanies. Show your support for #55 on and off the track.">
-
-    <!-- Open Graph / share preview tags -->
-    <meta property="og:title" content="Merchandise - Harrison Dessoy Racing">
-    <meta property="og:description" content="Official Harrison Dessoy Racing merchandise — HD55 caps, t-shirts, hoodies and beanies. Show your support for #55 on and off the track.">
-    <meta property="og:image" content="https://dessoyracing.com/images/og-image-merchandise.jpg">
-    <meta property="og:url" content="https://dessoyracing.com/merchandise.html">
-    <meta property="og:type" content="website">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Merchandise - Harrison Dessoy Racing">
-    <meta name="twitter:description" content="Official Harrison Dessoy Racing merchandise — HD55 caps, t-shirts, hoodies and beanies. Show your support for #55 on and off the track.">
-    <meta name="twitter:image" content="https://dessoyracing.com/images/og-image-merchandise.jpg">
     <link rel="stylesheet" href="css/tokens.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-body {
-            font-family: var(--font-sans);
-            line-height: 1.6;
-            color: var(--ink);
-            background: var(--light);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        header {
-            background: linear-gradient(135deg, var(--dark) 0%, var(--secondary) 100%);
-            color: var(--light);
-            padding: 0;
-            box-shadow: var(--shadow-header);
-        }
-
-        .header-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 2rem;
-            position: relative;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            height: 50px;
-        }
-
-        .logo a {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-        }
-
-        .logo img {
-            height: 50px;
-            width: auto;
-            object-fit: contain;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 2rem;
-        }
-
-        nav a {
-            color: var(--light);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-            padding: 0.5rem 1rem;
-        }
-
-        nav a:hover, nav a.active {
-            color: var(--primary);
-        }
-
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-            padding: 0.5rem;
-            z-index: 1001;
-            background: none;
-            border: none;
-            font: inherit;
-        }
-
-        .hamburger span {
-            width: 25px;
-            height: 3px;
-            background: var(--light);
-            margin: 3px 0;
-            transition: all 0.3s;
-            border-radius: 3px;
-        }
-
-        .hamburger.active span:nth-child(1) {
-            transform: rotate(45deg) translate(8px, 8px);
-        }
-
-        .hamburger.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .hamburger.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(7px, -7px);
-        }
-
-        main {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
-            flex: 1;
-        }
-
-        h1 {
-            font-size: 3rem;
-            color: var(--secondary);
-            margin-bottom: 2rem;
-            border-left: 5px solid var(--primary);
-            padding-left: 1rem;
-        }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        .product-card {
-            background: var(--light);
-            border-radius: var(--radius);
-            overflow: hidden;
-            box-shadow: var(--shadow-card);
-            transition: transform 0.3s;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-        }
-
-        .product-image {
-            width: 100%;
-            height: 400px;
-            object-fit: contain;
-            background: var(--accent);
-        }
-
-        /* Carousel styles */
-        .product-carousel {
-            position: relative;
-            width: 100%;
-            height: 400px;
-            background: var(--accent);
-            overflow: hidden;
-        }
-
-        .carousel-images {
-            display: flex;
-            transition: transform 0.3s ease;
-            height: 100%;
-        }
-
-        .carousel-images img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            flex-shrink: 0;
-        }
-
-        .carousel-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.5);
-            color: white;
-            border: none;
-            padding: 0.5rem 0.8rem;
-            cursor: pointer;
-            font-size: 1.2rem;
-            z-index: 10;
-            transition: background 0.3s;
-            border-radius: 3px;
-        }
-
-        .carousel-btn:hover {
-            background: rgba(0, 0, 0, 0.8);
-        }
-
-        .carousel-btn.prev {
-            left: 10px;
-        }
-
-        .carousel-btn.next {
-            right: 10px;
-        }
-
-        .carousel-indicators {
-            position: absolute;
-            bottom: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 8px;
-            z-index: 10;
-        }
-
-        .carousel-indicator {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.5);
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .carousel-indicator.active {
-            background: rgba(255, 255, 255, 1);
-        }
-
-        .product-content {
-            padding: 1.5rem;
-        }
-
-        .product-content h3 {
-            color: var(--secondary);
-            margin-bottom: 0.5rem;
-            font-size: 1.5rem;
-        }
-
-        .product-price {
-            color: var(--primary);
-            font-size: 1.5rem;
-            font-weight: bold;
-            margin: 1rem 0;
-        }
-
-        .shipping-note {
-            color: var(--ink-muted);
-            font-size: 0.9rem;
-            margin-top: -0.5rem;
-            margin-bottom: 1rem;
-            font-style: italic;
-        }
-
-        .product-description {
-            color: var(--ink-muted);
-            margin-bottom: 1rem;
-            line-height: 1.6;
-        }
-
-        .color-selector {
-            margin-bottom: 1rem;
-        }
-
-        .color-selector label {
-            display: block;
-            color: var(--secondary);
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            font-size: 0.95rem;
-        }
-
-        .color-selector select {
-            width: 100%;
-            padding: 0.6rem;
-            border: 2px solid var(--line);
-            border-radius: var(--radius-sm);
-            font-size: 1rem;
-            color: var(--ink);
-            background-color: white;
-            cursor: pointer;
-            transition: border-color 0.3s;
-        }
-
-        .color-selector select:hover {
-            border-color: var(--primary);
-        }
-
-        .color-selector select:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
-        }
-
-        .product-actions {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .buy-now-btn {
-            flex: 1;
-            padding: 0.8rem 1.5rem;
-            background: var(--primary);
-            color: var(--light);
-            text-decoration: none;
-            border-radius: var(--radius-sm);
-            font-weight: bold;
-            text-align: center;
-            transition: all 0.3s;
-            display: inline-block;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-            font-family: inherit;
-        }
-
-        .buy-now-btn:hover {
-            background: var(--secondary);
-            transform: translateY(-2px);
-        }
-
-        .coming-soon-section {
-            text-align: center;
-            padding: 3rem;
-            background: var(--accent);
-            border-radius: var(--radius);
-            margin-top: 2rem;
-        }
-
-        .coming-soon-section h2 {
-            color: var(--secondary);
-            margin-bottom: 1rem;
-            font-size: 2rem;
-        }
-
-        .coming-soon-section p {
-            color: var(--ink-muted);
-            font-size: 1.1rem;
-        }
-
-
-        footer {
-            background: var(--dark);
-            color: var(--light);
-            text-align: center;
-            padding: 2rem;
-            margin-top: auto;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            margin-bottom: 1rem;
-            align-items: center;
-        }
-
-        .social-links a {
-            color: var(--light);
-            font-size: 1.5rem;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .social-links a:hover {
-            color: var(--primary);
-            transform: scale(1.15);
-        }
-
-        .social-links img {
-            width: 50px;
-            height: 50px;
-            object-fit: contain;
-            transition: all 0.3s;
-            background: transparent !important;
-            border-radius: 50%;
-            padding: 0;
-            border: none;
-            box-shadow: none;
-            border-radius: 50%;
-        }
-
-        .social-links a:hover img {
-            transform: scale(1.15);
-            opacity: 0.8;
-        }
-
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: row;
-                justify-content: space-between;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            nav {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 70%;
-                height: 100vh;
-                background: linear-gradient(135deg, var(--dark) 0%, var(--secondary) 100%);
-                padding: 5rem 2rem 2rem;
-                transition: right 0.3s ease;
-                z-index: 1000;
-                box-shadow: -5px 0 15px rgba(0,0,0,0.3);
-            }
-
-            nav.active {
-                right: 0;
-            }
-
-            nav ul {
-                flex-direction: column;
-                gap: 0.5rem;
-                text-align: left;
-            }
-
-            nav a {
-                display: block;
-                padding: 1rem;
-                border-bottom: 1px solid rgba(255,255,255,0.1);
-            }
-
-            h1 {
-                font-size: 2rem;
-            }
-
-            .products-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-            .skip-link {
-            position: absolute;
-            top: -100px;
-            left: 0;
-            background: var(--primary);
-            color: var(--light);
-            padding: 0.75rem 1.5rem;
-            z-index: 2000;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 0 0 5px 0;
-            transition: top 0.2s;
-        }
-
-        .skip-link:focus {
-            top: 0;
-        }
-
-</style>
-    <link rel="stylesheet" href="newsletter-popup.css">
-    <script id="mcjs">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,"script","https://chimpstatic.com/mcjs-connected/js/users/dba85c89d82fef7f216d3993b/caa6283199cbc79f4a36d9208.js");</script>
+    <link rel="stylesheet" href="css/site.css">
+    <script defer src="js/analytics.js"></script>
+    <script defer src="js/site.js"></script>
+    <script defer src="js/shop.js"></script>
+    <script defer src="js/newsletter.js"></script>
 </head>
-<body>
-    <a href="#main-content" class="skip-link">Skip to content</a>
-    <header>
-        <div class="header-content">
-            <div class="logo">
-                <a href="index.html" style="color: var(--light); text-decoration: none; font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; display: flex; align-items: center;">
-                    <img src="images/optimised/hd55-white.webp" alt="Harrison Dessoy Logo" width="50" height="50" style="height: 50px; margin-right: 10px;">
-                    Harrison Dessoy
-                </a>
+<body data-page="merchandise">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"></header>
+
+    <main id="main">
+        <div class="wrap">
+            <div class="page-head">
+                <h1>Shop</h1>
+                <p class="lede">Every order helps fund the season. Beanies are in stock. Everything else is made to order, so please allow extra time.</p>
             </div>
-            <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <nav id="nav">
-                <ul></ul>
-            </nav>
-        </div>
-    </header>
-
-    <main id="main-content">
-        <h1>Official Merchandise</h1>
-
-        <p style="font-size: 1.1rem; color: var(--ink-muted); margin-bottom: 2rem; line-height: 1.8;">
-            Show your support for Harrison Dessoy Racing with our official merchandise.
-            High-quality racing gear and apparel for fans and supporters.
-            All proceeds help support the racing team's season.
-        </p>
-
-        <div class="products-grid">
-            <!-- HD55 Beanie -->
-            <div class="product-card">
-                <img src="images/beanie-2026-front.webp" alt="HD55 Beanie" class="product-image" id="beanie-image">
-                <div class="product-content">
-                    <h3>HD55 Beanie</h3>
-                    <p class="product-price">£15.00</p>
-                    <p class="shipping-note">+ £1.70 shipping</p>
-                    <p class="product-description">Official Harrison Dessoy Racing beanie. Stay warm while showing your support for HD55. Premium quality knit beanie with embroidered logo.</p>
-                    <div class="color-selector">
-                        <label for="beanie-color">Color:</label>
-                        <select id="beanie-color" onchange="changeBeanieImage()">
-                            <option value="red">Red</option>
-                            <option value="black">Black</option>
-                            <option value="yellow">Yellow</option>
-                        </select>
+            <div class="products">
+                <article class="product">
+                    <div class="product__image">
+                        <picture>
+                            <source type="image/avif" srcset="images/optimised/t-shirt-2026-rear-480.avif 480w, images/optimised/t-shirt-2026-rear-800.avif 800w" sizes="(min-width: 760px) 540px, 100vw">
+                            <img src="images/optimised/t-shirt-2026-rear-800.webp" srcset="images/optimised/t-shirt-2026-rear-480.webp 480w, images/optimised/t-shirt-2026-rear-800.webp 800w" sizes="(min-width: 760px) 540px, 100vw" width="800" height="1423" alt="HD55 T-shirt, back">
+                        </picture>
                     </div>
-                    <div class="product-actions">
-                        <button onclick="buyBeanie()" class="buy-now-btn">Buy Now</button>
+                    <h2>HD55 T-shirt</h2>
+                    <p><strong>£30</strong> <span class="quiet">+ £1.70 delivery</span></p>
+                    <p>Logo and number on the front, back and sleeve. XS to XXL.</p>
+                    <fieldset class="options">
+                        <legend>View</legend>
+                        <div class="options__row">
+                            <label><input type="radio" name="t-shirt" value="back" data-image="t-shirt-2026-rear" data-alt="HD55 T-shirt, back" checked><span>Back</span></label>
+                            <label><input type="radio" name="t-shirt" value="front" data-image="t-shirt-2026-front" data-alt="HD55 T-shirt, front"><span>Front</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="actions"><a class="button" href="https://buy.stripe.com/00wfZh1lU2l6bQV9yn9k409" target="_blank" rel="noopener" aria-label="Buy the HD55 T-shirt">Buy</a></div>
+                </article>
+                <article class="product">
+                    <div class="product__image">
+                        <picture>
+                            <source type="image/avif" srcset="images/optimised/hoody-2026-rear-480.avif 480w, images/optimised/hoody-2026-rear-800.avif 800w" sizes="(min-width: 760px) 540px, 100vw">
+                            <img src="images/optimised/hoody-2026-rear-800.webp" srcset="images/optimised/hoody-2026-rear-480.webp 480w, images/optimised/hoody-2026-rear-800.webp 800w" sizes="(min-width: 760px) 540px, 100vw" width="800" height="1423" alt="HD55 Hoody, back">
+                        </picture>
                     </div>
-                </div>
+                    <h2>HD55 Hoody</h2>
+                    <p><strong>£55</strong> <span class="quiet">+ £2.50 delivery</span></p>
+                    <p>Logo and number on the front, back and both sleeves. S to XL.</p>
+                    <fieldset class="options">
+                        <legend>View</legend>
+                        <div class="options__row">
+                            <label><input type="radio" name="hoody" value="back" data-image="hoody-2026-rear" data-alt="HD55 Hoody, back" checked><span>Back</span></label>
+                            <label><input type="radio" name="hoody" value="front" data-image="hoody-2026-front" data-alt="HD55 Hoody, front"><span>Front</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="actions"><a class="button" href="https://buy.stripe.com/28E00j6Ge9Ny6wB39Z9k407" target="_blank" rel="noopener" aria-label="Buy the HD55 Hoody">Buy</a></div>
+                </article>
+                <article class="product">
+                    <div class="product__image">
+                        <picture>
+                            <source type="image/avif" srcset="images/optimised/cap-2026-yellow-480.avif 480w, images/optimised/cap-2026-yellow-800.avif 800w" sizes="(min-width: 760px) 540px, 100vw">
+                            <img src="images/optimised/cap-2026-yellow-800.webp" srcset="images/optimised/cap-2026-yellow-480.webp 480w, images/optimised/cap-2026-yellow-800.webp 800w" sizes="(min-width: 760px) 540px, 100vw" width="800" height="1067" alt="HD55 Cap, yellow" loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+                    <h2>HD55 Cap</h2>
+                    <p><strong>£15</strong> <span class="quiet">+ £1.70 delivery</span></p>
+                    <p>Embroidered HD55 logo.</p>
+                    <fieldset class="options">
+                        <legend>Colour</legend>
+                        <div class="options__row">
+                            <label><input type="radio" name="cap" value="yellow" data-image="cap-2026-yellow" data-buy="https://buy.stripe.com/eVq3cv9Sq6BmaMRfWL9k40d" data-alt="HD55 Cap, yellow" checked><span>Yellow</span></label>
+                            <label><input type="radio" name="cap" value="white" data-image="cap-2026-white" data-buy="https://buy.stripe.com/aFa6oH8Om3pabQV5i79k40c" data-alt="HD55 Cap, white"><span>White</span></label>
+                            <label><input type="radio" name="cap" value="red" data-image="cap-2026-front" data-buy="https://buy.stripe.com/3cI6oH0hQe3ObQVfWL9k408" data-alt="HD55 Cap, red"><span>Red</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="actions"><a class="button" href="https://buy.stripe.com/eVq3cv9Sq6BmaMRfWL9k40d" target="_blank" rel="noopener" aria-label="Buy the HD55 Cap">Buy</a></div>
+                </article>
+                <article class="product">
+                    <div class="product__image">
+                        <picture>
+                            <source type="image/avif" srcset="images/optimised/beanie-2026-yellow-480.avif 480w, images/optimised/beanie-2026-yellow-800.avif 800w" sizes="(min-width: 760px) 540px, 100vw">
+                            <img src="images/optimised/beanie-2026-yellow-800.webp" srcset="images/optimised/beanie-2026-yellow-480.webp 480w, images/optimised/beanie-2026-yellow-800.webp 800w" sizes="(min-width: 760px) 540px, 100vw" width="800" height="1044" alt="HD55 Beanie, yellow" loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+                    <h2>HD55 Beanie</h2>
+                    <p><strong>£15</strong> <span class="quiet">+ £1.70 delivery</span></p>
+                    <p>Knitted, with an embroidered HD55 logo.</p>
+                    <fieldset class="options">
+                        <legend>Colour</legend>
+                        <div class="options__row">
+                            <label><input type="radio" name="beanie" value="yellow" data-image="beanie-2026-yellow" data-buy="https://buy.stripe.com/3cI4gz1lUf7S1ch25V9k40b" data-alt="HD55 Beanie, yellow" checked><span>Yellow</span></label>
+                            <label><input type="radio" name="beanie" value="black" data-image="beanie-2026-black" data-buy="https://buy.stripe.com/dRmaEX1lU3pa5sx25V9k40a" data-alt="HD55 Beanie, black"><span>Black</span></label>
+                            <label><input type="radio" name="beanie" value="red" data-image="beanie-2026-front" data-buy="https://buy.stripe.com/14A8wP8Ome3O4ot8uj9k403" data-alt="HD55 Beanie, red"><span>Red</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="actions"><a class="button" href="https://buy.stripe.com/3cI4gz1lUf7S1ch25V9k40b" target="_blank" rel="noopener" aria-label="Buy the HD55 Beanie">Buy</a></div>
+                </article>
             </div>
-
-            <!-- HD55 T-Shirt -->
-            <div class="product-card">
-                <div class="product-carousel" data-carousel="tshirt">
-                    <div class="carousel-images">
-                        <img src="images/t-shirt-2026-front.webp" alt="HD55 T-Shirt Front">
-                        <img loading="lazy" src="images/t-shirt-2026-rear.webp" alt="HD55 T-Shirt Back">
-                    </div>
-                    <button class="carousel-btn prev" onclick="moveCarousel('tshirt', -1)">‹</button>
-                    <button class="carousel-btn next" onclick="moveCarousel('tshirt', 1)">›</button>
-                    <div class="carousel-indicators">
-                        <span class="carousel-indicator active" onclick="goToSlide('tshirt', 0)"></span>
-                        <span class="carousel-indicator" onclick="goToSlide('tshirt', 1)"></span>
-                    </div>
-                </div>
-                <div class="product-content">
-                    <h3>HD55 T-Shirt</h3>
-                    <p class="product-price">£30.00</p>
-                    <p class="shipping-note">+ £1.70 shipping</p>
-                    <p class="product-description">Official Harrison Dessoy Racing t-shirt. Show your support in the warm weather with this premium quality t-shirt available in XS, S, M, L, XL and XXL.</p>
-                    <div class="product-actions">
-                        <a href="https://buy.stripe.com/00wfZh1lU2l6bQV9yn9k409" target="_blank" rel="noopener" class="buy-now-btn">Buy Now</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- HD55 Hoody -->
-            <div class="product-card">
-                <div class="product-carousel" data-carousel="hoody">
-                    <div class="carousel-images">
-                        <img src="images/hoody-2026-front.webp" alt="HD55 Hoody Front">
-                        <img loading="lazy" src="images/hoody-2026-rear.webp" alt="HD55 Hoody Back">
-                    </div>
-                    <button class="carousel-btn prev" onclick="moveCarousel('hoody', -1)">‹</button>
-                    <button class="carousel-btn next" onclick="moveCarousel('hoody', 1)">›</button>
-                    <div class="carousel-indicators">
-                        <span class="carousel-indicator active" onclick="goToSlide('hoody', 0)"></span>
-                        <span class="carousel-indicator" onclick="goToSlide('hoody', 1)"></span>
-                    </div>
-                </div>
-                <div class="product-content">
-                    <h3>HD55 Hoody</h3>
-                    <p class="product-price">£55.00</p>
-                    <p class="shipping-note">+ £2.50 shipping</p>
-                    <p class="product-description">Exclusive hoody with my logo and number on the front, both sleeves and the back. Available in S, M, L and XL.</p>
-                    <div class="product-actions">
-                        <a href="https://buy.stripe.com/28E00j6Ge9Ny6wB39Z9k407" target="_blank" rel="noopener" class="buy-now-btn">Buy Now</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- HD55 Cap -->
-            <div class="product-card">
-                <img src="images/cap-2026-front.webp" alt="HD55 Cap" class="product-image" id="cap-image">
-                <div class="product-content">
-                    <h3>HD55 Cap</h3>
-                    <p class="product-price">£15.00</p>
-                    <p class="shipping-note">+ £1.70 shipping</p>
-                    <p class="product-description">Official Harrison Dessoy Racing cap. Perfect for race day or casual wear. Premium quality cap with embroidered HD55 logo.</p>
-                    <div class="color-selector">
-                        <label for="cap-color">Color:</label>
-                        <select id="cap-color" onchange="changeCapImage()">
-                            <option value="red">Red</option>
-                            <option value="white">White</option>
-                            <option value="yellow">Yellow</option>
-                        </select>
-                    </div>
-                    <div class="product-actions">
-                        <button onclick="buyCap()" class="buy-now-btn">Buy Now</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="coming-soon-section">
-            <h2>Important Information</h2>
-            <p>All merchandise, except the beanies, are made to order and will take a while to dispatch. Thank you for your patience and support!</p>
+            <div class="section"><p class="quiet">Payment is handled by Stripe. Questions about an order: <a href="mailto:Robert@DessoyRacing.com?subject=Shop%20question">Robert@DessoyRacing.com</a>.</p></div>
         </div>
     </main>
 
-    <footer></footer>
-
-    <script src="footer.js"></script>
-    <script>
-        renderFooter({ withSocial: true });
-    </script>
-
-    <script src="nav.js"></script>
-    <script>
-        renderNav('merchandise', false);
-
-        // Color-based payment link functions
-        function changeBeanieImage() {
-            const colorSelect = document.getElementById('beanie-color');
-            const selectedColor = colorSelect.value;
-            const beanieImage = document.getElementById('beanie-image');
-
-            if (selectedColor === 'black') {
-                beanieImage.src = 'images/beanie-2026-black.webp';
-            } else if (selectedColor === 'yellow') {
-                beanieImage.src = 'images/beanie-2026-yellow.webp';
-            } else {
-                // Red is the default
-                beanieImage.src = 'images/beanie-2026-front.webp';
-            }
-        }
-
-        function buyBeanie() {
-            const colorSelect = document.getElementById('beanie-color');
-            const selectedColor = colorSelect.value;
-
-            let paymentLink;
-            if (selectedColor === 'black') {
-                paymentLink = 'https://buy.stripe.com/dRmaEX1lU3pa5sx25V9k40a';
-            } else if (selectedColor === 'yellow') {
-                paymentLink = 'https://buy.stripe.com/3cI4gz1lUf7S1ch25V9k40b';
-            } else {
-                // Red is the default
-                paymentLink = 'https://buy.stripe.com/14A8wP8Ome3O4ot8uj9k403';
-            }
-
-            window.open(paymentLink, '_blank', 'noopener');
-        }
-
-        function changeCapImage() {
-            const colorSelect = document.getElementById('cap-color');
-            const selectedColor = colorSelect.value;
-            const capImage = document.getElementById('cap-image');
-
-            if (selectedColor === 'white') {
-                capImage.src = 'images/cap-2026-white.webp';
-            } else if (selectedColor === 'yellow') {
-                capImage.src = 'images/cap-2026-yellow.webp';
-            } else {
-                // Red is the default
-                capImage.src = 'images/cap-2026-front.webp';
-            }
-        }
-
-        function buyCap() {
-            const colorSelect = document.getElementById('cap-color');
-            const selectedColor = colorSelect.value;
-
-            let paymentLink;
-            if (selectedColor === 'white') {
-                paymentLink = 'https://buy.stripe.com/aFa6oH8Om3pabQV5i79k40c';
-            } else if (selectedColor === 'yellow') {
-                paymentLink = 'https://buy.stripe.com/eVq3cv9Sq6BmaMRfWL9k40d';
-            } else {
-                // Red is the default
-                paymentLink = 'https://buy.stripe.com/3cI6oH0hQe3ObQVfWL9k408';
-            }
-
-            window.open(paymentLink, '_blank', 'noopener');
-        }
-
-        // Carousel functionality
-        const carouselStates = {
-            tshirt: { currentIndex: 0, totalSlides: 2 },
-            hoody: { currentIndex: 0, totalSlides: 2 }
-        };
-
-        function moveCarousel(carouselId, direction) {
-            const state = carouselStates[carouselId];
-            state.currentIndex += direction;
-
-            if (state.currentIndex < 0) {
-                state.currentIndex = state.totalSlides - 1;
-            } else if (state.currentIndex >= state.totalSlides) {
-                state.currentIndex = 0;
-            }
-
-            updateCarousel(carouselId);
-        }
-
-        function goToSlide(carouselId, index) {
-            carouselStates[carouselId].currentIndex = index;
-            updateCarousel(carouselId);
-        }
-
-        function updateCarousel(carouselId) {
-            const carousel = document.querySelector(`[data-carousel="${carouselId}"]`);
-            const images = carousel.querySelector('.carousel-images');
-            const indicators = carousel.querySelectorAll('.carousel-indicator');
-            const currentIndex = carouselStates[carouselId].currentIndex;
-
-            images.style.transform = `translateX(-${currentIndex * 100}%)`;
-
-            indicators.forEach((indicator, index) => {
-                if (index === currentIndex) {
-                    indicator.classList.add('active');
-                } else {
-                    indicator.classList.remove('active');
-                }
-            });
-        }
-    </script>
-
-
-    <script src="newsletter-popup.js"></script>
-    <script>
-        renderNewsletterPopup();
-    </script>
+    <footer class="site-footer"></footer>
 </body>
 </html>

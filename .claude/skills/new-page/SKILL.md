@@ -5,25 +5,23 @@ description: Create any new page on the website (news post, announcement, event 
 
 # Add a new page
 
-Every page on this site is standalone HTML — there's no template engine, so the "template" is a checklist. Pages created without it have shipped missing GA (behind-the-scenes.html) and missing sitemap entries. For sponsor pages use `new-sponsor-page` instead; for merch products use `add-product`.
+Every page is standalone HTML, so the "template" is an existing page plus this checklist. For partners use `new-sponsor-page`; for merchandise use `add-product`.
 
 ## 1. Start from the right base
 
-Copy the structurally closest existing page:
-- News/announcement → `training-update.html`
-- Standard content page with full nav → `events.html`
-- Minimal page (checkout-flow style) → `success.html`
+- News or article: `training-update.html`
+- Page fed by data: `events.html`
+- Short message page: `success.html`
 
-## 2. Required in every page
+## 2. Change these, keep the rest
 
-- `<html lang="en">`, viewport meta, favicon `<link>` block (copy the 4 lines from any page), exactly one `<h1>`, `<meta name="description">` (~150 chars)
-- GA snippet in `<head>` (ID `G-Z0P3DBDMDZ` — copy verbatim from the base page)
-- Shared nav: empty `<nav id="nav"><ul></ul></nav>`, `<script src="nav.js">`, then `renderNav('<pageId or null>', false)` — **never a hardcoded menu**
-- Shared footer: empty `<footer></footer>`, `<script src="footer.js">`, then `renderFooter({...})` — **never hardcode footer HTML**, that's exactly the copy-paste drift that used to cause inconsistent contact emails and stale copyright years across the site. Pass `withSocial: true` for pages with the full nav, `false` for minimal pages (see how `behind-the-scenes.html`/`nft.html` call it); `copyrightName`/`copyrightSuffix` only if this page needs different text than the default "Harrison Dessoy. All rights reserved."
-- Inline `<style>` using the shared tokens (`--primary: #e63946`, `--secondary: #1d3557`, etc.)
-- External links `target="_blank" rel="noopener"`; internal links same-tab, no exceptions
+- `<title>`, `<meta name="description">` (about 150 characters), canonical, `og:url`, `og:title`, `og:description`
+- `data-page` on `<body>` (which menu item to highlight, or remove it)
+- Everything inside `<main>`, with exactly one `<h1>`
 
-Optional per purpose: newsletter popup — link `newsletter-popup.css`, add `<script src="newsletter-popup.js">`, and call `renderNewsletterPopup()` alongside the nav/footer calls. **Don't hardcode the modal HTML** — it's injected by that function; see how `events.html` wires it up.
+Leave the CSP, favicon, CSS and script lines alone. The menu, footer and analytics come from `js/`. **No inline `<style>`, `style=""`, `<script>` or `onclick`:** the page's security policy blocks them. New styling goes in `css/site.css` using tokens.
+
+External links use `target="_blank" rel="noopener"`. For the newsletter, see `_internal/NEWSLETTER_POPUP_README.md`.
 
 ## 3. Wire it into the site
 
