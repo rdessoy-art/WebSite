@@ -273,6 +273,7 @@ select, input, textarea {
 .logo-tile img { width: 100%; max-width: 260px; height: auto; }
 .logo-grid .title { margin-top: var(--space-3); font-weight: 600; }
 .video-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5); }
+.document--main + .video-grid { margin-top: var(--space-6); }
 .video-grid a { display: block; text-decoration: none; }
 .video-grid a:hover .title { text-decoration: underline; }
 .still { position: relative; }
@@ -324,7 +325,7 @@ select, input, textarea {
 .document p { margin-top: var(--space-2); }
 .prose .document h3 { margin: 0; }
 .document--main { grid-template-columns: minmax(0, 300px) 1fr; gap: var(--space-7); align-items: center; margin-top: var(--space-6); padding: var(--space-6); background: var(--surface); border-radius: var(--radius); }
-.prose .document--main h3 { font-size: var(--text-xl); }
+.document--main h3, .prose .document--main h3 { font-size: var(--text-xl); }
 .document--main:has(.still) { grid-template-columns: minmax(0, 460px) 1fr; }
 .document .still { display: block; }
 .document .still img { border: 0; border-radius: var(--radius-sm); }
