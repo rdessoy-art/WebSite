@@ -85,7 +85,7 @@ The following are intentionally excluded from the sitemap:
 - `card/index.html` — Harrison's personal digital contact card, not meant to be indexed
 - `partnership-menu.html` — shared by link only, `noindex`
 - `nft.html`, `sponsor-grayers-graphics.html`, `sponsor-arc-on.html`, `portimao-test-report.html` — redirects
-- `policies/*.html` — legal docs for the separate Publisher app, linked from every footer but not sitemap-worthy content
+- `policies/*.html` — legal docs for the separate Publisher app, linked from the footer and `privacy.html` but not sitemap-worthy content
 - The redirect stubs (`2023/`, `2024/`, UUID folders, `img_*/`, `about-me/`, `alan-roberts/`) — these forward instantly and have nothing for a crawler to index
 
 ## Reminder

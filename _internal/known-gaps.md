@@ -41,7 +41,6 @@ Last reviewed against the source: **24 December 2026**.
 Full explanation in `AUDIT-2027.md`.
 
 - **S-1** Enforce HTTPS is off in GitHub Pages settings.
-- **S-2** No website privacy notice, and analytics cookies are set without consent.
 - **S-3** Publisher's GitHub token has access to every repo.
 - **S-4** Secret scanning and push protection are off.
 - **S-5** Confirm two-factor sign-in on GitHub, registrar, Stripe and Mailchimp.
@@ -82,19 +81,12 @@ The posts on show convert the next time Publisher syncs after it is updated.
 
 The site treats the feeds as hostile, which closes the hole. See `FEED_SECURITY_CHANGES.md` section 4.
 
-### G-4 · Unused files waiting for a decision
+### G-4 · Unused small files
 
-Not referenced by any page. **Nothing was deleted; ask first.**
-- Photos in `images/`: `IMG_9233`, `IMG_9259`, `IMG_9418`, `hall-bends`, `donington-mcleans`, `Drawing` (about 10.5 MB)
-- Replaced by `images/optimised/`: old logos, social icons, merchandise and `hero-bg-*` files in `images/`
-- `images-src/arcon-photo.jpg` and its copies in `images/optimised/` (Harrison and another rider; ARC-ON is no longer a partner)
-- `ARC-ON VECTOR.pdf`, `EGR.pdf`, `230308_Article for Harrison.docx` in `images/`
-- `Sponsorship Menu.pdf`, `Updated sponsor menu.pdf` in the root. Both are public, and the older one has different
-  prices from the current menu (£30,000 title sponsor, now £100,000)
-- JPEG copies in `images/optimised/`
+The unused photos and PDFs were removed on 2 January 2027 at Rob's request (copies on his Mac, and in git history).
+Left in `images/`, unused: small old logos and social icons, and `230308_Article for Harrison.docx`.
 
 **Keep** `images/hd55-newsletter-logo.png` and `images/hd55-welcome-photo.jpeg`: newsletter emails load them from here.
-(This register previously listed the second one as removable.)
 
 ### G-10 · SMT logo to replace
 

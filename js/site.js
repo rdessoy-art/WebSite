@@ -73,7 +73,7 @@ function renderFooter() {
             </div>
             <div class="site-footer__legal">
                 <span>&copy; ${Math.max(2027, new Date().getFullYear())} Harrison Dessoy</span>
-                <a href="policies/privacy-policy.html">Privacy</a>
+                <a href="privacy.html">Privacy</a>
                 <a href="policies/terms-of-service.html">Terms</a>
                 <span>Website by <a href="https://websites.dessoy.co.uk" target="_blank" rel="noopener">websites.dessoy.co.uk</a></span>
             </div>

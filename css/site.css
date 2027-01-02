@@ -350,6 +350,11 @@ select, input, textarea {
 .photo-choices input:checked + picture img { outline: 4px solid var(--yellow); box-shadow: 0 0 0 6px var(--ink); }
 .photo-choices input:focus-visible + picture img { outline: 4px solid var(--ink); }
 
+/* ---------- Cookie question (js/analytics.js) ---------- */
+.cookies { position: fixed; z-index: 50; right: var(--space-4); bottom: var(--space-4); left: var(--space-4); max-width: 420px; padding: var(--space-5); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2); font-size: var(--text-sm); }
+.cookies div { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+.cookies .button { flex: 1; white-space: nowrap; }
+
 /* ---------- Newsletter band, above the footer (js/newsletter.js) ---------- */
 .signup { padding-block: var(--space-8); background: var(--black); color: var(--ink-on-dark); text-align: center; }
 .signup [data-newsletter-message] { margin-top: var(--space-3); }

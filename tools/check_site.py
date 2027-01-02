@@ -39,7 +39,7 @@ REPO = Path(__file__).resolve().parent.parent
 BASELINE_FILE = REPO / "tools" / "check_site_baseline.json"
 MAX_IMAGE_BYTES = 200 * 1024
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".jfif", ".png", ".webp", ".avif", ".gif"}
-SKIP_IMAGE_DIRS = {"images-src", "data", "downloads", ".git", "node_modules"}
+SKIP_IMAGE_DIRS = {"images-src", "data", "downloads", "private", ".git", "node_modules"}
 
 
 @dataclass(frozen=True)
