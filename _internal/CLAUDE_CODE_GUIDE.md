@@ -33,7 +33,7 @@ GitHub Pages cannot send security headers, so each page has a `<meta http-equiv=
 
 | Service | Where | Note |
 |---|---|---|
-| Google Analytics `G-Z0P3DBDMDZ` | `js/analytics.js` | One place for every page |
+| Google Analytics `G-Z0P3DBDMDZ` | `js/analytics.js` | One place for every page. Loads only after the visitor says yes. `privacy.html` must stay true if you add a service |
 | Mailchimp | `js/newsletter.js` | Form posts to a hidden iframe |
 | Stripe | links in `merchandise.html`, `fanclub.html` | See `STRIPE_SETUP.md` |
 | Web3Forms | `partnership-menu.html`, `js/partnership.js` | The access key is public by design |

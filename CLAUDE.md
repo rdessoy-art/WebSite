@@ -11,7 +11,7 @@ Read `DESIGN.md` before touching HTML or CSS. `_internal/CLAUDE_CODE_GUIDE.md` h
 | `*.html` | The pages. They stay in the root so their web addresses never change | yes |
 | `css/tokens.css` | Every colour, size and radius | yes |
 | `css/site.css` | All styling, shared by every page | yes |
-| `js/` | `site.js` header, menu, footer. `analytics.js` GA. `newsletter.js` sign-up. `feed.js` safe helpers for `data/`. `home.js`, `events.js`, `shop.js`, `partnership.js`, `sponsors.js` one page each | yes |
+| `js/` | `site.js` header, menu, footer. `analytics.js` cookie question, then GA only if they agree. `newsletter.js` sign-up. `feed.js` safe helpers for `data/`. `home.js`, `events.js`, `shop.js`, `partnership.js`, `sponsors.js` one page each | yes |
 | `images/optimised/` | Generated AVIF and WebP. Never edit by hand | yes |
 | `images-src/` | Full-size originals | no |
 | `secure/`, `downloads/` | Encrypted sponsor area, and logo files for sponsors. See `_internal/SPONSOR_AREA.md` | yes |
