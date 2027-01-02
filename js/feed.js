@@ -34,7 +34,8 @@ function externalLink(href, attributes, ...children) {
 }
 
 async function getJson(path) {
-    const response = await fetch(path);
+    // no-cache: check for a newer copy each visit, so a Publisher sync shows straight away.
+    const response = await fetch(path, { cache: 'no-cache' });
     if (!response.ok) throw new Error(`${path}: ${response.status}`);
     return response.json();
 }
