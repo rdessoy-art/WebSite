@@ -1,5 +1,5 @@
 {
-  "last_updated": "2027-01-02T12:03:58.833062+00:00",
+  "last_updated": "2027-01-02T12:21:54.134308+00:00",
   "current_season_id": "23978074-5806-47c6-9477-aaa497d53bc7",
   "seasons": [
     {
@@ -114,7 +114,7 @@
       "debrief_type": "race",
       "country": "Spain",
       "country_code": "es",
-      "location": "Circuit Ricardo Torno",
+      "location": "Circuit Ricardo Tormo",
       "round_label": "Round 2",
       "report_label": "Race Report",
       "event_start_date": "2027-04-02",
