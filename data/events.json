@@ -1,5 +1,5 @@
 {
-  "last_updated": "2027-01-02T15:36:01.558689+00:00",
+  "last_updated": "2027-01-02T15:36:29.006591+00:00",
   "current_season_id": "23978074-5806-47c6-9477-aaa497d53bc7",
   "seasons": [
     {
@@ -99,7 +99,7 @@
       "debrief_type": "race",
       "country": "Netherlands",
       "country_code": "nl",
-      "location": "TT Ciircuit Assen",
+      "location": "TT Circuit Assen",
       "round_label": "Round 3",
       "report_label": "Race Report",
       "event_start_date": "2027-04-16",
