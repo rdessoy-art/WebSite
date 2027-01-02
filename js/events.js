@@ -7,9 +7,12 @@ function eventRow(event, isNext) {
     const info = safeUrl(event.event_info_url);
     const tickets = safeUrl(event.ticket_url);
     const report = safeReportPath(event.report_url);
-    if (info) links.append(externalLink(info, {}, 'Event details'));
-    if (tickets && !isPast(event)) links.append(externalLink(tickets, {}, 'Tickets'));
-    if (report) links.append(externalLink(report, {}, `${event.report_label || 'Report'} (PDF)`));
+    // The label names the event for screen readers, as every row has the same buttons.
+    const addButton = (url, text, style) => links.append(externalLink(url,
+        { class: `button ${style}`, 'aria-label': `${text}: ${event.location || 'event'}, ${event.round_label || ''}` }, text));
+    if (info) addButton(info, 'Event details', 'button--outline');
+    if (tickets && !isPast(event)) addButton(tickets, 'Tickets', '');
+    if (report) addButton(report, 'Report', '');
 
     return el('li', { class: isNext ? 'event event--next' : 'event' },
         el('time', { datetime: event.event_start_date }, formatDateRange(event.event_start_date, event.event_end_date)),
