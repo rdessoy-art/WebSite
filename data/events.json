@@ -1,5 +1,5 @@
 {
-  "last_updated": "2027-01-02T17:29:26.493197+00:00",
+  "last_updated": "2027-01-02T17:29:33.220784+00:00",
   "current_season_id": "23978074-5806-47c6-9477-aaa497d53bc7",
   "seasons": [
     {
@@ -166,7 +166,7 @@
       "event_end_date": "2026-11-06",
       "ticket_url": "https://ticketseicma.it/en/",
       "event_info_url": "https://ticketseicma.it/en/",
-      "report_url": null
+      "report_url": "debriefs/eicma-20261104.pdf"
     },
     {
       "id": "e2bfc7ad-3015-4a8b-8eb8-728742dd5077",
