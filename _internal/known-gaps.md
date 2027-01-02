@@ -86,7 +86,7 @@ The site treats the feeds as hostile, which closes the hole. See `FEED_SECURITY_
 The unused photos and PDFs were removed on 2 January 2027 at Rob's request (copies on his Mac, and in git history).
 Left in `images/`, unused: small old logos and social icons, and `230308_Article for Harrison.docx`.
 
-**Keep** `images/hd55-newsletter-logo.png` and `images/hd55-welcome-photo.jpeg`: newsletter emails load them from here.
+**Keep** `images/hd55-newsletter-logo.png`, `images/hd55-welcome-photo.jpeg` and `images/hd55-welcome-photo-2027.jpg`: newsletter emails, including ones already sent, load them from here.
 
 ### G-10 · SMT logo to replace
 

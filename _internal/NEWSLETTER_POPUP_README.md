@@ -8,8 +8,8 @@ email address only and posts to Mailchimp.
 - **Link to it:** `href="#newsletter-signup"`, as the home page button does.
 - **No pop-up:** removed on 31 December 2026 at Rob's request. Do not add one back without asking.
 
-Mailchimp only requires the email. Publisher's welcome email greets people by name; without one it uses the part
-of the address before the @, so "Hello jsmith55".
+Mailchimp only requires the email. Publisher's welcome email says "Hi Sam," when Mailchimp holds a real first name
+and "Hi there," when it does not.
 
 The form posts to a hidden iframe, so the page cannot tell whether Mailchimp accepted the address. The hidden
 `b_…` field is Mailchimp's spam trap; leave it in.
